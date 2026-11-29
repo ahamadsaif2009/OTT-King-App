@@ -1,141 +1,118 @@
-name: Build WebView App
+name: Build OTT King APK
 
 on:
   workflow_dispatch:
     inputs:
       app_name:
-        description: 'App Name (e.g., My Cool App)'
+        description: App name
         required: true
         type: string
       website_url:
-        description: 'Website URL (e.g., https://example.com)'
+        description: Website URL
         required: true
         type: string
       app_icon_url:
-        description: 'App Icon URL (direct link to PNG/JPG image, 512x512 recommended)'
+        description: Direct icon image URL
         required: true
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
-    name: Build WebView APK
     runs-on: ubuntu-latest
 
+    env:
+      APP_NAME: ${{ inputs.app_name }}
+      WEBSITE_URL: ${{ inputs.website_url }}
+      APP_ICON_URL: ${{ inputs.app_icon_url }}
+
     steps:
-      - name: Checkout Code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate Inputs
+      - name: Validate inputs
+        shell: bash
         run: |
-          if [ -z "${{ inputs.app_name }}" ]; then
-            echo "Error: App name is required"
-            exit 1
-          fi
-          if [ -z "${{ inputs.website_url }}" ]; then
-            echo "Error: Website URL is required"
-            exit 1
-          fi
-          if [ -z "${{ inputs.app_icon_url }}" ]; then
-            echo "Error: App Icon URL is required"
-            exit 1
-          fi
+          test -n "$APP_NAME"
+          test -n "$WEBSITE_URL"
+          test -n "$APP_ICON_URL"
+          case "$WEBSITE_URL" in
+            https://*) ;;
+            *) echo "Website must use HTTPS"; exit 1 ;;
+          esac
+          case "$APP_ICON_URL" in
+            https://*) ;;
+            *) echo "Icon must use HTTPS"; exit 1 ;;
+          esac
 
-      - name: Set up JDK 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
-      - name: Download and Process App Icon
+      - name: Download icon
+        shell: bash
         run: |
-          # Download the icon
-          curl -L -o icon_original.png "${{ inputs.app_icon_url }}"
-          
-          # Install ImageMagick for image processing
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          
-          # Create icons for different densities
+          mkdir -p app/src/main/res/mipmap-mdpi
+          mkdir -p app/src/main/res/mipmap-hdpi
+          mkdir -p app/src/main/res/mipmap-xhdpi
+          mkdir -p app/src/main/res/mipmap-xxhdpi
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          curl --fail --location --max-time 30 \
+            "$APP_ICON_URL" -o icon_original.png
+          file icon_original.png
+
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Create icons
+        run: |
           convert icon_original.png -resize 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
           convert icon_original.png -resize 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
           convert icon_original.png -resize 96x96 app/src/main/res/mipmap-xhdpi/ic_launcher.png
           convert icon_original.png -resize 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           convert icon_original.png -resize 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
-      - name: Configure App Settings
+      - name: Configure app
+        env:
+          SAFE_APP_NAME: ${{ inputs.app_name }}
+          SAFE_WEBSITE_URL: ${{ inputs.website_url }}
         run: |
-          # Create the app configuration file
-          echo "APP_NAME=${{ inputs.app_name }}" > app/app.properties
-          echo "WEBSITE_URL=${{ inputs.website_url }}" >> app/app.properties
-          
-          # Update AndroidManifest.xml with app name
-          sed -i 's/android:label="[^"]*"/android:label="${{ inputs.app_name }}"/g' app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
 
-      - name: Create settings.gradle
-        run: |
-          # Sanitize app name for project name (remove special chars, replace spaces)
-          SANITIZED_NAME=$(echo "${{ inputs.app_name }}" | tr ' ' '_' | tr -cd '[:alnum:]_')
-          echo "pluginManagement {" > settings.gradle
-          echo "    repositories {" >> settings.gradle
-          echo "        google()" >> settings.gradle
-          echo "        mavenCentral()" >> settings.gradle
-          echo "        gradlePluginPortal()" >> settings.gradle
-          echo "    }" >> settings.gradle
-          echo "}" >> settings.gradle
-          echo "dependencyResolutionManagement {" >> settings.gradle
-          echo "    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)" >> settings.gradle
-          echo "    repositories {" >> settings.gradle
-          echo "        google()" >> settings.gradle
-          echo "        mavenCentral()" >> settings.gradle
-          echo "    }" >> settings.gradle
-          echo "}" >> settings.gradle
-          echo "rootProject.name = '${SANITIZED_NAME}'" >> settings.gradle
-          echo "include ':app'" >> settings.gradle
+          Path("app/app.properties").write_text(
+              "APP_NAME=" + os.environ["SAFE_APP_NAME"] + "\n" +
+              "WEBSITE_URL=" + os.environ["SAFE_WEBSITE_URL"] + "\n"
+          )
+
+          manifest = Path("app/src/main/AndroidManifest.xml")
+          if manifest.exists():
+              import xml.etree.ElementTree as ET
+              tree = ET.parse(manifest)
+              root = tree.getroot()
+              key = "{http://schemas.android.com/apk/res/android}label"
+              root.set(key, os.environ["SAFE_APP_NAME"])
+              tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          PY
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
 
-      - name: Build Debug APK
-        run: |
-          export APP_NAME="${{ inputs.app_name }}"
-          export WEBSITE_URL="${{ inputs.website_url }}"
-          # Generate unique package suffix from app name
-          PACKAGE_SUFFIX=$(echo "${{ inputs.app_name }}" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]' | head -c 20)
-          export PACKAGE_SUFFIX="${PACKAGE_SUFFIX}"
-          gradle :app:assembleDebug --no-daemon
+      - name: Build APK
+        run: gradle :app:assembleDebug --no-daemon
 
-      - name: Prepare Release
-        id: prepare_release
-        run: |
-          # Create a sanitized tag name from app name
-          # Replace spaces with dashes, remove special characters, convert to lowercase
-          TAG_NAME=$(echo "${{ inputs.app_name }}" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd '[:alnum:]-' | head -c 50)
-          
-          # Add timestamp to make tag unique
-          TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-          TAG_NAME="${TAG_NAME}-${TIMESTAMP}"
-          
-          echo "tag_name=${TAG_NAME}" >> $GITHUB_OUTPUT
-          echo "release_name=${{ inputs.app_name }}" >> $GITHUB_OUTPUT
-          
-          # Rename APK to match app name
-          SAFE_NAME=$(echo "${{ inputs.app_name }}" | tr ' ' '_' | tr -cd '[:alnum:]_')
-          cp app/build/outputs/apk/debug/app-debug.apk "${SAFE_NAME}.apk"
-          echo "apk_path=${SAFE_NAME}.apk" >> $GITHUB_OUTPUT
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ steps.prepare_release.outputs.tag_name }}
-          name: ${{ steps.prepare_release.outputs.release_name }}
-          body: |
-            **App Name:** ${{ inputs.app_name }}
-            **Website URL:** ${{ inputs.website_url }}
-            **Logo URL:** ${{ inputs.app_icon_url }}
-          files: ${{ steps.prepare_release.outputs.apk_path }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: OTT-King-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
