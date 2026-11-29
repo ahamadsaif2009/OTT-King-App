@@ -78,6 +78,7 @@ jobs:
           convert icon_original.png -resize 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           convert icon_original.png -resize 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
+      
       - name: Configure app
         env:
           SAFE_APP_NAME: ${{ inputs.app_name }}
@@ -86,6 +87,7 @@ jobs:
           python3 - <<'PY'
           import os
           from pathlib import Path
+          from xml.sax.saxutils import escape
 
           Path("app/app.properties").write_text(
               "APP_NAME=" + os.environ["SAFE_APP_NAME"] + "\n" +
@@ -93,15 +95,15 @@ jobs:
           )
 
           manifest = Path("app/src/main/AndroidManifest.xml")
-          if manifest.exists():
-              import xml.etree.ElementTree as ET
-              tree = ET.parse(manifest)
-              root = tree.getroot()
-              key = "{http://schemas.android.com/apk/res/android}label"
-              root.set(key, os.environ["SAFE_APP_NAME"])
-              tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          text = manifest.read_text(encoding="utf-8")
+          label = escape(os.environ["SAFE_APP_NAME"], {'"': '&quot;'})
+          text = text.replace(
+              'android:label="WebView App"',
+              'android:label="' + label + '"'
+          )
+          manifest.write_text(text, encoding="utf-8")
           PY
-
+          
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
