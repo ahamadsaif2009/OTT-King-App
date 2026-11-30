@@ -611,19 +611,75 @@ override fun onPageFinished(view: WebView?, url: String?) {
             }
             
             // Handle fullscreen video
-            private var customView: View? = null
-            private var customViewCallback: CustomViewCallback? = null
-            
-            override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
-                try {
-                    customView = view
-                    customViewCallback = callback
-                    container?.addView(view)
-                    webView?.visibility = View.GONE
-                } catch (e: Exception) {
-                    Log.e(TAG, "Error showing custom view", e)
-                }
-            }
+private var customView: View? = null
+private var customViewCallback: CustomViewCallback? = null
+private var previousOrientation = requestedOrientation
+private var previousSystemUiVisibility = window.decorView.systemUiVisibility
+
+override fun onShowCustomView(
+    view: View?,
+    callback: CustomViewCallback?
+) {
+    try {
+        if (view == null) return
+
+        if (customView != null) {
+            onHideCustomView()
+        }
+
+        previousOrientation = requestedOrientation
+        previousSystemUiVisibility = window.decorView.systemUiVisibility
+
+        customView = view
+        customViewCallback = callback
+
+        requestedOrientation =
+            android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        )
+
+        container?.addView(
+            view,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        webView?.visibility = View.GONE
+
+    } catch (e: Exception) {
+        Log.e(TAG, "Error showing custom view", e)
+    }
+}
+
+override fun onHideCustomView() {
+    try {
+        customView?.let {
+            container?.removeView(it)
+        }
+
+        webView?.visibility = View.VISIBLE
+
+        requestedOrientation = previousOrientation
+        window.decorView.systemUiVisibility = previousSystemUiVisibility
+
+        customViewCallback?.onCustomViewHidden()
+
+        customView = null
+        customViewCallback = null
+
+    } catch (e: Exception) {
+        Log.e(TAG, "Error hiding custom view", e)
+    }
+}
             
             override fun onHideCustomView() {
                 try {
