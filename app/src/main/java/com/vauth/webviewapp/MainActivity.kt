@@ -633,6 +633,7 @@ override fun onShowCustomView(
         previousSystemUiVisibility = window.decorView.systemUiVisibility
 
         customView = view
+        isVideoFullscreen = true
         customViewCallback = callback
 
         requestedOrientation =
@@ -676,6 +677,7 @@ override fun onHideCustomView() {
         customViewCallback?.onCustomViewHidden()
 
         customView = null
+        isVideoFullscreen = false
         customViewCallback = null
 
     } catch (e: Exception) {
