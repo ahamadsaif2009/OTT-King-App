@@ -430,10 +430,14 @@ webView?.loadUrl("file:///android_asset/index.html")
                 try {
                     super.onPageFinished(view, url)
                     progressBar?.visibility = View.GONE
-                    // Hide loading overlay after first page loads
-                    if (isFirstPageLoad) {
-                        loadingOverlay?.visibility = View.GONE
-                        isFirstPageLoad = false
+                    // Keep OTT King splash screen visible for 2 seconds
+if (isFirstPageLoad) {
+    loadingOverlay?.postDelayed({
+        loadingOverlay?.visibility = View.GONE
+    }, 2000)
+
+    isFirstPageLoad = false
+}
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, "Error in onPageFinished", e)
