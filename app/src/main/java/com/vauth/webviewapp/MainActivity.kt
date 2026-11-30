@@ -44,8 +44,8 @@ class MainActivity : AppCompatActivity() {
     private var fabBack: FloatingActionButton? = null
     private var fabForward: FloatingActionButton? = null
     private var isVideoFullscreen = false
-private var gestureStartX = 0f
-private var gestureStartY = 0f
+    private var gestureStartX = 0f
+    private var gestureStartY = 0f
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
     private var geolocationCallback: GeolocationPermissions.Callback? = null
     private var geolocationOrigin: String? = null
