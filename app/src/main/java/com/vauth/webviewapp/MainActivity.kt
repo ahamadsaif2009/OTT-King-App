@@ -237,7 +237,7 @@ content.addView(creator)
             
             // Load OTT King Home Screen
 webView?.loadUrl("file:///android_asset/index.html")
-            }
+        
         } catch (e: Exception) {
             Log.e(TAG, "Critical error in onCreate", e)
             Toast.makeText(this, "Failed to initialize app: ${e.message}", Toast.LENGTH_LONG).show()
