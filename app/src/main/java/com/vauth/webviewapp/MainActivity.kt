@@ -612,11 +612,12 @@ override fun onPageFinished(view: WebView?, url: String?) {
                 }
             }
             
-            // Handle fullscreen video
+            
+// Handle fullscreen video
 private var customView: View? = null
 private var customViewCallback: CustomViewCallback? = null
-private var previousOrientation = requestedOrientation
-private var previousSystemUiVisibility = window.decorView.systemUiVisibility
+private var previousOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+private var previousSystemUiVisibility = 0
 
 override fun onShowCustomView(
     view: View?,
@@ -630,7 +631,8 @@ override fun onShowCustomView(
         }
 
         previousOrientation = requestedOrientation
-        previousSystemUiVisibility = window.decorView.systemUiVisibility
+        previousSystemUiVisibility =
+            window.decorView.systemUiVisibility
 
         customView = view
         isVideoFullscreen = true
@@ -665,6 +667,28 @@ override fun onShowCustomView(
 
 override fun onHideCustomView() {
     try {
+        customView?.let {
+            container?.removeView(it)
+        }
+
+        webView?.visibility = View.VISIBLE
+
+        requestedOrientation = previousOrientation
+
+        window.decorView.systemUiVisibility =
+            previousSystemUiVisibility
+
+        customViewCallback?.onCustomViewHidden()
+
+        customView = null
+        isVideoFullscreen = false
+        customViewCallback = null
+
+    } catch (e: Exception) {
+        Log.e(TAG, "Error hiding custom view", e)
+    }
+}
+
         customView?.let {
             container?.removeView(it)
         }
