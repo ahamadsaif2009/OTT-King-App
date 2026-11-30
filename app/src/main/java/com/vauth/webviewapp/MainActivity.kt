@@ -235,15 +235,8 @@ content.addView(creator)
             
             setupWebView()
             
-            // Load the configured website URL with validation
-            val websiteUrl = BuildConfig.WEBSITE_URL
-            
-            if (websiteUrl.isNullOrBlank()) {
-                Log.e(TAG, "Website URL is null or blank, using default")
-                webView?.loadUrl(DEFAULT_URL)
-                Toast.makeText(this, "Configuration error, using default URL", Toast.LENGTH_LONG).show()
-            } else {
-                webView?.loadUrl(websiteUrl)
+            // Load OTT King Home Screen
+webView?.loadUrl("file:///android_asset/index.html")
             }
         } catch (e: Exception) {
             Log.e(TAG, "Critical error in onCreate", e)
