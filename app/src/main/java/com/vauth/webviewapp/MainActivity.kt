@@ -204,6 +204,25 @@ class MainActivity : AppCompatActivity() {
                 content.addView(logo)
                 content.addView(title)
                 content.addView(subtitle)
+                val credit = android.widget.TextView(context).apply {
+    text = "PRODUCED BY"
+    setTextColor(android.graphics.Color.LTGRAY)
+    textSize = 12f
+    gravity = Gravity.CENTER
+    setPadding(0, 24, 0, 0)
+}
+
+val creator = android.widget.TextView(context).apply {
+    text = "SAIF"
+    setTextColor(android.graphics.Color.WHITE)
+    textSize = 20f
+    setTypeface(null, android.graphics.Typeface.BOLD)
+    gravity = Gravity.CENTER
+    setPadding(0, 6, 0, 0)
+}
+
+content.addView(credit)
+content.addView(creator)
                 addView(content)
             }
 
