@@ -207,9 +207,10 @@ class MainActivity : AppCompatActivity() {
                 val credit = android.widget.TextView(context).apply {
     text = "PRODUCED BY"
     setTextColor(android.graphics.Color.LTGRAY)
-    textSize = 12f
+    setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL))
+    textSize = 15f
     gravity = Gravity.CENTER
-    setPadding(0, 24, 0, 0)
+    setPadding(0, 38, 0, 0)
 }
 
 val creator = android.widget.TextView(context).apply {
