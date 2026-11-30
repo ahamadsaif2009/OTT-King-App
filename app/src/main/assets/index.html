@@ -277,7 +277,36 @@ function toggleFullscreen(){
   document.exitFullscreen?.();
  }
 }
+// Double tap video center to Play/Pause
+let lastTapTime = 0;
 
+const playerVideo = document.getElementById("video");
+
+playerVideo.addEventListener("touchend", function(event) {
+ const now = Date.now();
+ const rect = playerVideo.getBoundingClientRect();
+ const touch = event.changedTouches[0];
+
+ const x = touch.clientX - rect.left;
+ const y = touch.clientY - rect.top;
+
+ const inCenter =
+  x > rect.width * 0.25 &&
+  x < rect.width * 0.75 &&
+  y > rect.height * 0.25 &&
+  y < rect.height * 0.75;
+
+ if (inCenter && now - lastTapTime < 350) {
+  if (playerVideo.paused) {
+   playerVideo.play().catch(()=>{});
+  } else {
+   playerVideo.pause();
+  }
+  lastTapTime = 0;
+ } else {
+  lastTapTime = now;
+ }
+});
 function changeQuality(){
  const choice=document.getElementById("quality").value;
  document.getElementById("qualityNote").textContent =
