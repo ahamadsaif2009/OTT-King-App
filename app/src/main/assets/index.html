@@ -3,219 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>OTT KING</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:18px 16px;display:flex;align-items:center;justify-content:space-between;background:#101010;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;color:#f5c542;letter-spacing:1px}
-.search{font-size:23px;color:white}
-h2{font-size:19px;margin:25px 15px 12px}
-.hero{height:240px;margin:12px;border-radius:13px;padding:18px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#000 0%,#0005 60%,#0002),linear-gradient(135deg,#641c22,#17152c 55%,#d08a32)}
-.tag{font-size:11px;color:#f5c542;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:30px;margin:8px 0}
-.hero p{font-size:13px;color:#ddd;margin:0 0 14px}
-.play{background:#f5c542;color:#111;border:0;border-radius:5px;padding:11px 20px;font-weight:bold;width:max-content}
-.row{display:flex;gap:11px;overflow-x:auto;padding:0 15px 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
-.row::-webkit-scrollbar{display:none}
-.card{flex:0 0 125px;scroll-snap-align:start;cursor:pointer}
-.poster{height:165px;border-radius:9px;display:flex;align-items:end;padding:10px;font-weight:bold;font-size:15px;background:linear-gradient(145deg,#40234c,#17121c 65%,#a45d32);box-shadow:inset 0 -65px 45px -25px #000}
-.card:nth-child(2) .poster{background:linear-gradient(145deg,#1b4c5b,#101722 65%,#9a4938)}
-.card:nth-child(3) .poster{background:linear-gradient(145deg,#75502a,#20151c 65%,#9c2639)}
-.card:nth-child(4) .poster{background:linear-gradient(145deg,#1d4b35,#111522 65%,#6a367f)}
-.card:nth-child(5) .poster{background:linear-gradient(145deg,#493b72,#111522 65%,#a34b32)}
-.card p{font-size:12px;margin:7px 2px;color:#ddd}
-.progress{height:3px;background:#555;margin-top:7px;border-radius:5px;overflow:hidden}
-.progress span{display:block;background:#f5c542;height:3px;width:0;border-radius:5px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:13px 5px;border-top:1px solid #292929;z-index:8}
-.bottom div{text-align:center;font-size:11px;color:#aaa}
-.bottom b{display:block;font-size:19px;margin-bottom:4px;color:white}
-#playerBox{display:none;position:fixed;inset:0;background:#080808;z-index:20;padding:18px;overflow:auto}
-#playerBox video{width:100%;max-height:65vh;background:#000;margin-top:45px}
-#closePlayer{position:absolute;top:15px;right:18px;background:#333;color:white;border:0;padding:10px 15px;border-radius:6px}
-#playerTitle{margin-top:25px}
-#emptyContinue{display:none;color:#999;font-size:13px;padding:0 15px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+header{height:60px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;background:#090909;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;color:#e8bd58;letter-spacing:1px}
+.logo span{color:white}
+.header-btn{background:none;border:0;color:white;font-size:23px;padding:8px}
+.hero{height:390px;padding:35px 20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#080808 2%,transparent 90%),linear-gradient(90deg,#080808aa,transparent),linear-gradient(135deg,#402b13,#171717 55%,#080808)}
+.tag{color:#e8bd58;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-size:39px;font-weight:900;margin-bottom:10px}
+.hero p{color:#ccc;font-size:14px;max-width:290px;line-height:1.5;margin-bottom:18px}
+.primary{background:#e8bd58;color:#111;border:0;border-radius:5px;padding:12px 23px;font-size:14px;font-weight:bold}
+.section{padding:22px 0 4px}
+.section h2{font-size:18px;margin:0 16px 14px}
+.cards{display:flex;gap:12px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 132px;cursor:pointer}
+.poster{height:178px;border-radius:7px;background:linear-gradient(145deg,#44321c,#171717 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:900;font-size:17px;color:#e8bd58;position:relative;overflow:hidden}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0008,transparent)}
+.poster span{z-index:1}
+.card p{font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:3px;background:#444;margin-top:7px;border-radius:5px}
+.progress i{display:block;height:100%;background:#e8bd58;width:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:65px;background:#111;border-top:1px solid #292929;display:flex;justify-content:space-around;align-items:center;z-index:20}
+.nav{background:none;border:0;color:#999;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav b{font-size:20px;font-weight:normal}
+.nav.active{color:#e8bd58}
+.page{display:none;padding:22px 16px}
+.page.active{display:block}
+.searchbox{width:100%;padding:14px;border-radius:7px;border:1px solid #444;background:#171717;color:white;font-size:15px;margin:15px 0}
+.empty{color:#999;text-align:center;padding:45px 10px;font-size:14px}
+.profile-box{background:#171717;padding:22px;border-radius:10px;margin-top:20px}
+.profile-box h2{color:#e8bd58;margin-bottom:10px}
+.player{display:none;position:fixed;inset:0;background:#000;z-index:50;align-items:center;justify-content:center;flex-direction:column}
+.player.show{display:flex}
+.player video{width:100%;max-height:75vh;background:#000}
+.player-top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.player-top button,.player-controls button{background:#222;color:white;border:0;padding:10px;border-radius:5px}
+.player-controls{width:100%;padding:15px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.player-controls select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:5px}
+.player-title{position:absolute;top:65px;left:18px;font-weight:bold}
+.note{color:#aaa;font-size:12px;text-align:center;padding:0 18px 15px}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">👑 OTT KING</div>
-<div class="search">⌕</div>
+ <div class="logo">👑 OTT <span>KING</span></div>
+ <button class="header-btn" onclick="openSearch()">⌕</button>
 </header>
 
-<section class="hero">
-<div class="tag">★ FEATURED • TRENDING</div>
-<h1>THE BIG SHOW</h1>
-<p>Discover your next favourite entertainment.</p>
-<button class="play" onclick="playVideo('THE BIG SHOW','')">▶ WATCH NOW</button>
+<main id="homePage" class="page active" style="padding:0">
+ <section class="hero">
+  <div class="tag">OTT KING ORIGINAL</div>
+  <h1>THE BIG SHOW</h1>
+  <p>Your entertainment, your kingdom. Discover something amazing to watch.</p>
+  <button class="primary" onclick="playVideo('The Big Show','')">▶ &nbsp; WATCH NOW</button>
+ </section>
+
+ <section class="section">
+  <h2>Continue Watching</h2>
+  <div class="cards" id="continueCards">
+   <div class="empty">Your watch history will appear here.</div>
+  </div>
+ </section>
+
+ <section class="section">
+  <h2>🔥 Trending Now</h2>
+  <div class="cards" id="trending"></div>
+ </section>
+
+ <section class="section">
+  <h2>🎬 Popular Movies</h2>
+  <div class="cards" id="popular"></div>
+ </section>
+
+ <section class="section">
+  <h2>📺 Latest Episodes</h2>
+  <div class="cards" id="episodes"></div>
+ </section>
+</main>
+
+<section id="searchPage" class="page">
+ <h2>Search</h2>
+ <input id="searchInput" class="searchbox" placeholder="Search movies or episodes..." oninput="searchItems()">
+ <div class="cards" id="searchResults" style="flex-wrap:wrap;padding:0"></div>
+ <div id="searchEmpty" class="empty">Search for your favourite content.</div>
 </section>
 
-<h2>Continue Watching</h2>
-<div class="row" id="continueRow"></div>
-<p id="emptyContinue">Abhi koi video continue karne ke liye nahi hai.</p>
+<section id="listPage" class="page">
+ <h2>My List</h2>
+ <div class="cards" id="myListCards" style="flex-wrap:wrap;padding:0"></div>
+ <div id="listEmpty" class="empty">Your saved titles will appear here.</div>
+</section>
 
-<h2>🔥 Trending Now</h2>
-<div class="row">
-<div class="card" onclick="playVideo('TRENDING 01','')"><div class="poster">TRENDING 01</div><p>Trending title 01</p></div>
-<div class="card" onclick="playVideo('TRENDING 02','')"><div class="poster">TRENDING 02</div><p>Trending title 02</p></div>
-<div class="card" onclick="playVideo('TRENDING 03','')"><div class="poster">TRENDING 03</div><p>Trending title 03</p></div>
-<div class="card" onclick="playVideo('TRENDING 04','')"><div class="poster">TRENDING 04</div><p>Trending title 04</p></div>
-<div class="card" onclick="playVideo('TRENDING 05','')"><div class="poster">TRENDING 05</div><p>Trending title 05</p></div>
-</div>
-
-<h2>⭐ Popular Movies</h2>
-<div class="row">
-<div class="card" onclick="playVideo('POPULAR 01','')"><div class="poster">POPULAR 01</div><p>Popular title 01</p></div>
-<div class="card" onclick="playVideo('POPULAR 02','')"><div class="poster">POPULAR 02</div><p>Popular title 02</p></div>
-<div class="card" onclick="playVideo('POPULAR 03','')"><div class="poster">POPULAR 03</div><p>Popular title 03</p></div>
-<div class="card" onclick="playVideo('POPULAR 04','')"><div class="poster">POPULAR 04</div><p>Popular title 04</p></div>
-</div>
-
-<h2>🆕 Latest Episodes</h2>
-<div class="row">
-<div class="card" onclick="playVideo('EPISODE 01','')"><div class="poster">EPISODE 01</div><p>Latest episode 01</p></div>
-<div class="card" onclick="playVideo('EPISODE 02','')"><div class="poster">EPISODE 02</div><p>Latest episode 02</p></div>
-<div class="card" onclick="playVideo('EPISODE 03','')"><div class="poster">EPISODE 03</div><p>Latest episode 03</p></div>
-<div class="card" onclick="playVideo('EPISODE 04','')"><div class="poster">EPISODE 04</div><p>Latest episode 04</p></div>
-</div>
-
-<h2>🎬 Recommended For You</h2>
-<div class="row">
-<div class="card" onclick="playVideo('PICK 01','')"><div class="poster">PICK 01</div><p>Recommended 01</p></div>
-<div class="card" onclick="playVideo('PICK 02','')"><div class="poster">PICK 02</div><p>Recommended 02</p></div>
-<div class="card" onclick="playVideo('PICK 03','')"><div class="poster">PICK 03</div><p>Recommended 03</p></div>
-</div>
-
-<div id="playerBox">
-<button id="closePlayer" onclick="closeVideo()">✕ CLOSE</button>
-<video id="videoPlayer" controls playsinline></video>
-<h2 id="playerTitle"></h2>
-<p style="color:#aaa;font-size:13px">Your watching progress is saved automatically.</p>
-</div>
+<section id="profilePage" class="page">
+ <h2>My Profile</h2>
+ <div class="profile-box">
+  <h2>👑 OTT KING</h2>
+  <p>Welcome to your entertainment kingdom.</p>
+  <p style="margin-top:15px;color:#aaa">Version 1.0</p>
+ </div>
+</section>
 
 <nav class="bottom">
-<div><b>⌂</b>Home</div>
-<div><b>⌕</b>Search</div>
-<div><b>▣</b>My List</div>
-<div><b>●</b>Profile</div>
+ <button class="nav active" onclick="showPage('homePage',this)"><b>⌂</b>Home</button>
+ <button class="nav" onclick="showPage('searchPage',this);openSearch()"><b>⌕</b>Search</button>
+ <button class="nav" onclick="showPage('listPage',this);renderList()"><b>♡</b>My List</button>
+ <button class="nav" onclick="showPage('profilePage',this)"><b>◉</b>Profile</button>
 </nav>
 
+<div class="player" id="player">
+ <div class="player-top">
+  <button onclick="closePlayer()">✕ Back</button>
+  <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+ </div>
+ <div class="player-title" id="playerTitle">OTT KING</div>
+ <video id="video" controls playsinline></video>
+ <div class="player-controls">
+  <label>Quality</label>
+  <select id="quality" onchange="changeQuality()">
+   <option value="auto">Auto</option>
+   <option value="480">480p</option>
+   <option value="720">720p</option>
+   <option value="1080">1080p</option>
+  </select>
+ </div>
+ <div class="note" id="qualityNote">Quality selection requires a compatible video source.</div>
+</div>
+
 <script>
-const video = document.getElementById("videoPlayer");
-const playerBox = document.getElementById("playerBox");
-const continueRow = document.getElementById("continueRow");
+const catalogue = [
+ {title:"Trending Show",category:"trending"},
+ {title:"Action Movie",category:"trending"},
+ {title:"The Big Show",category:"trending"},
+ {title:"Popular Movie",category:"popular"},
+ {title:"Adventure Film",category:"popular"},
+ {title:"Drama Series",category:"popular"},
+ {title:"Latest Episode 1",category:"episodes"},
+ {title:"Latest Episode 2",category:"episodes"},
+ {title:"New Series",category:"episodes"}
+];
+
+let savedList = JSON.parse(localStorage.getItem("ottMyList") || "[]");
+let history = JSON.parse(localStorage.getItem("ottHistory") || "[]");
 let currentTitle = "";
+let currentUrl = "";
+let resumeAt = 0;
 
-function getSaved(){
- try{
-  return JSON.parse(localStorage.getItem("ottProgress") || "{}");
- }catch(e){
-  return {};
- }
+function makeCard(item){
+ const safeTitle = item.title.replace(/'/g,"\\'");
+ const saved = savedList.includes(item.title);
+ return `<div class="card">
+  <div class="poster" onclick="playVideo('${safeTitle}','')"><span>${item.title}</span></div>
+  <p>${item.title}</p>
+  <button style="background:none;color:#e8bd58;border:0;padding-top:7px" onclick="toggleList('${safeTitle}')">${saved?'♥ Saved':'+ My List'}</button>
+ </div>`;
 }
 
-function saveProgress(){
- if(!currentTitle || !video.duration || !isFinite(video.duration)) return;
- if(video.currentTime < 2) return;
-
- let saved = getSaved();
-
- if(video.ended || video.duration - video.currentTime < 5){
-  delete saved[currentTitle];
- }else{
-  saved[currentTitle] = {
-   time:video.currentTime,
-   duration:video.duration
-  };
- }
-
- localStorage.setItem("ottProgress",JSON.stringify(saved));
- renderContinue();
-}
-
-function playVideo(title,url){
- currentTitle = title;
- document.getElementById("playerTitle").textContent = title;
- playerBox.style.display = "block";
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- if(!url){
-  alert("Is video ke liye abhi authorised video URL add nahi kiya gaya hai.");
-  return;
- }
-
- video.src = url;
- video.load();
-
- video.onloadedmetadata = function(){
-  let saved = getSaved();
-  if(saved[title] && saved[title].time < video.duration - 5){
-   video.currentTime = saved[title].time;
-  }
-  video.play().catch(()=>{});
- };
-}
-
-function closeVideo(){
- saveProgress();
- video.pause();
- playerBox.style.display = "none";
- video.removeAttribute("src");
- video.load();
- currentTitle = "";
-}
-
-video.addEventListener("timeupdate",saveProgress);
-video.addEventListener("pause",saveProgress);
-video.addEventListener("ended",saveProgress);
-
-function renderContinue(){
- let saved = getSaved();
- continueRow.innerHTML = "";
- let titles = Object.keys(saved);
-
- document.getElementById("emptyContinue").style.display =
-  titles.length ? "none" : "block";
-
- titles.forEach(title=>{
-  let item = saved[title];
-  let percent = Math.min(100,(item.time/item.duration)*100);
-
-  let card = document.createElement("div");
-  card.className = "card";
-
-  let poster = document.createElement("div");
-  poster.className = "poster";
-  poster.textContent = title;
-
-  let bar = document.createElement("div");
-  bar.className = "progress";
-
-  let fill = document.createElement("span");
-  fill.style.width = percent + "%";
-  bar.appendChild(fill);
-
-  let caption = document.createElement("p");
-  caption.textContent = "▶ Resume watching";
-
-  card.appendChild(poster);
-  card.appendChild(bar);
-  card.appendChild(caption);
-
-  card.onclick = function(){
-   alert("Is video ka authorised URL add hone ke baad Resume chalega.");
-  };
-
-  continueRow.appendChild(card);
+function renderCatalogue(){
+ ["trending","popular","episodes"].forEach(category=>{
+  document.getElementById(category).innerHTML =
+   catalogue.filter(x=>x.category===category).map(makeCard).join("");
  });
 }
 
-renderContinue();
-</script>
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
 
+function openSearch(){
+ const field=document.getElementById("searchInput");
+ if(field)field.focus();
+}
+
+function searchItems(){
+ const q=document.getElementById("searchInput").value.toLowerCase();
+ const results=catalogue.filter(x=>x.title.toLowerCase().includes(q));
+ document.getElementById("searchResults").innerHTML=results.map(makeCard).join("");
+ document.getElementById("searchEmpty").style.display=results.length?"none":"block";
+}
+
+function toggleList(title){
+ savedList=savedList.includes(title)?savedList.filter(x=>x!==title):[...savedList,title];
+ localStorage.setItem("ottMyList",JSON.stringify(savedList));
+ renderCatalogue();
+ renderList();
+ searchItems();
+}
+
+function renderList(){
+ const items=catalogue.filter(x=>savedList.includes(x.title));
+ document.getElementById("myListCards").innerHTML=items.map(makeCard).join("");
+ document.getElementById("listEmpty").style.display=items.length?"none":"block";
+}
+
+function renderHistory(){
+ const box=document.getElementById("continueCards");
+ if(!history.length){
+  box.innerHTML='<div class="empty">Your watch history will appear here.</div>';
+  return;
+ }
+ box.innerHTML=history.map(item=>{
+  const safeTitle=item.title.replace(/'/g,"\\'");
+  return `<div class="card" onclick="resumeVideo('${safeTitle}')">
+   <div class="poster"><span>▶ ${item.title}</span></div>
+   <p>${item.title}</p>
+   <div class="progress"><i style="width:${item.duration?Math.min(100,item.time/item.duration*100):0}%"></i></div>
+  </div>`;
+ }).join("");
+}
+
+function playVideo(title,url,startAt=0){
+ currentTitle=title;
+ currentUrl=url;
+ resumeAt=startAt;
+ document.getElementById("playerTitle").textContent=title;
+ document.getElementById("player").classList.add("show");
+ const video=document.getElementById("video");
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ if(url){
+  video.src=url;
+  video.load();
+  video.addEventListener("loadedmetadata",function onReady(){
+   video.removeEventListener("loadedmetadata",onReady);
+   video.currentTime=startAt||0;
+   video.play().catch(()=>{});
+  });
+ }else{
+  document.getElementById("qualityNote").textContent="Video source not added yet. Add an authorised video URL to enable playback.";
+ }
+}
+
+function resumeVideo(title){
+ const item=history.find(x=>x.title===title);
+ if(item)playVideo(item.title,item.url,item.time);
+}
+
+function saveProgress(){
+ const video=document.getElementById("video");
+ if(!currentTitle||!currentUrl||!video.duration||!isFinite(video.duration))return;
+ history=history.filter(x=>x.title!==currentTitle);
+ if(!video.ended){
+  history.unshift({title:currentTitle,url:currentUrl,time:video.currentTime,duration:video.duration});
+ }
+ localStorage.setItem("ottHistory",JSON.stringify(history));
+ renderHistory();
+}
+
+function closePlayer(){
+ const video=document.getElementById("video");
+ saveProgress();
+ video.pause();
+ document.getElementById("player").classList.remove("show");
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+
+function toggleFullscreen(){
+ const player=document.getElementById("player");
+ if(!document.fullscreenElement){
+  player.requestFullscreen?.().catch(()=>{});
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+function changeQuality(){
+ const choice=document.getElementById("quality").value;
+ document.getElementById("qualityNote").textContent =
+  choice==="auto"?"Auto quality selected. Compatible source required.":
+  choice+"p selected. This resolution must be available in the video source.";
+}
+
+document.getElementById("video").addEventListener("timeupdate",()=>{
+ if(document.getElementById("video").currentTime>0)saveProgress();
+});
+document.getElementById("video").addEventListener("pause",saveProgress);
+document.getElementById("video").addEventListener("ended",()=>{
+ history=history.filter(x=>x.title!==currentTitle);
+ localStorage.setItem("ottHistory",JSON.stringify(history));
+ renderHistory();
+});
+
+renderCatalogue();
+renderHistory();
+</script>
 </body>
 </html>
