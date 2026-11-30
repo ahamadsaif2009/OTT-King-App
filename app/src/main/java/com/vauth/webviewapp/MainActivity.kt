@@ -731,7 +731,78 @@ override fun onHideCustomView() {
             }
         }
     }
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+    if (isVideoFullscreen) {
+        when (event.action) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+                gestureStartX = event.x
+                gestureStartY = event.y
+            }
 
+            android.view.MotionEvent.ACTION_UP -> {
+                val deltaY = gestureStartY - event.y
+                val deltaX = kotlin.math.abs(gestureStartX - event.x)
+
+                if (kotlin.math.abs(deltaY) > 60 && deltaX < 100) {
+                    val screenWidth = resources.displayMetrics.widthPixels
+                    val screenHeight = resources.displayMetrics.heightPixels
+                    val change = (kotlin.math.abs(deltaY) / screenHeight.toFloat()) * 1.5f
+
+                    if (gestureStartX < screenWidth / 2f) {
+                        // Left side: Brightness
+                        val attributes = window.attributes
+                        val currentBrightness = if (attributes.screenBrightness >= 0f) {
+                            attributes.screenBrightness
+                        } else {
+                            try {
+                                android.provider.Settings.System.getInt(
+                                    contentResolver,
+                                    android.provider.Settings.System.SCREEN_BRIGHTNESS
+                                ) / 255f
+                            } catch (e: Exception) {
+                                0.5f
+                            }
+                        }
+
+                        attributes.screenBrightness =
+                            (currentBrightness + if (deltaY > 0) change else -change)
+                                .coerceIn(0.05f, 1f)
+
+                        window.attributes = attributes
+
+                    } else {
+                        // Right side: Volume
+                        val audioManager =
+                            getSystemService(android.content.Context.AUDIO_SERVICE)
+                                as android.media.AudioManager
+
+                        val currentVolume =
+                            audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
+
+                        val maxVolume =
+                            audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
+
+                        val steps = (change * maxVolume).toInt().coerceAtLeast(1)
+
+                        val newVolume = if (deltaY > 0) {
+                            currentVolume + steps
+                        } else {
+                            currentVolume - steps
+                        }
+
+                        audioManager.setStreamVolume(
+                            android.media.AudioManager.STREAM_MUSIC,
+                            newVolume.coerceIn(0, maxVolume),
+                            0
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    return super.dispatchTouchEvent(event)
+    }
     private fun hasPermissions(permissions: Array<String>): Boolean {
         return permissions.all { 
             ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED 
