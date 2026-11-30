@@ -156,32 +156,58 @@ class MainActivity : AppCompatActivity() {
                 )
             }
             
-            // Create loading overlay with dark background and modern spinner
+            
+            // Create OTT King branded loading overlay
             loadingOverlay = FrameLayout(this).apply {
                 layoutParams = FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(ContextCompat.getColor(context, R.color.loadingBackground))
-                visibility = View.VISIBLE // Show initially while first page loads
-                
-                // Add circular progress indicator
-                val loadingSpinner = ProgressBar(context).apply {
+                setBackgroundColor(android.graphics.Color.rgb(10, 10, 18))
+                visibility = View.VISIBLE
+
+                val content = android.widget.LinearLayout(context).apply {
+                    orientation = android.widget.LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER
                     layoutParams = FrameLayout.LayoutParams(
-                        FrameLayout.LayoutParams.WRAP_CONTENT,
-                        FrameLayout.LayoutParams.WRAP_CONTENT
-                    ).apply {
-                        gravity = Gravity.CENTER
-                    }
-                    indeterminateDrawable?.setColorFilter(
-                        ContextCompat.getColor(context, R.color.progressBarColor),
-                        android.graphics.PorterDuff.Mode.SRC_IN
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.MATCH_PARENT
                     )
                 }
-                addView(loadingSpinner)
+
+                val logo = android.widget.ImageView(context).apply {
+                    setImageResource(R.drawable.file_000000009af4820bb3543d3c2a15d03d)
+                    layoutParams = android.widget.LinearLayout.LayoutParams(
+                        resources.getDimensionPixelSize(R.dimen.fab_size) * 3,
+                        resources.getDimensionPixelSize(R.dimen.fab_size) * 3
+                    )
+                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                }
+
+                val title = android.widget.TextView(context).apply {
+                    text = "OTT KING"
+                    setTextColor(android.graphics.Color.WHITE)
+                    textSize = 28f
+                    setTypeface(null, android.graphics.Typeface.BOLD)
+                    gravity = Gravity.CENTER
+                    setPadding(0, 20, 0, 0)
+                }
+
+                val subtitle = android.widget.TextView(context).apply {
+                    text = "Your Entertainment, Your Kingdom"
+                    setTextColor(android.graphics.Color.LTGRAY)
+                    textSize = 13f
+                    gravity = Gravity.CENTER
+                    setPadding(0, 8, 0, 0)
+                }
+
+                content.addView(logo)
+                content.addView(title)
+                content.addView(subtitle)
+                addView(content)
             }
-            
-            container?.addView(webView)
+
+            container?.addView(webView )
             container?.addView(progressBar)
             container?.addView(loadingOverlay)
             
