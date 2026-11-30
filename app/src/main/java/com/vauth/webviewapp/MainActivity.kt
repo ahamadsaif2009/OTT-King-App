@@ -426,23 +426,25 @@ webView?.loadUrl("file:///android_asset/index.html")
                 }
             }
             
-            override fun onPageFinished(view: WebView?, url: String?) {
-                try {
-                    super.onPageFinished(view, url)
-                    progressBar?.visibility = View.GONE
-                    // Keep OTT King splash screen visible for 2 seconds
-if (isFirstPageLoad) {
-    loadingOverlay?.postDelayed({
-        loadingOverlay?.visibility = View.GONE
-    }, 2000)
+            
+override fun onPageFinished(view: WebView?, url: String?) {
+    try {
+        super.onPageFinished(view, url)
+        progressBar?.visibility = View.GONE
 
-    isFirstPageLoad = false
+        // Keep OTT King splash screen visible for 2 seconds
+        if (isFirstPageLoad) {
+            loadingOverlay?.postDelayed({
+                loadingOverlay?.visibility = View.GONE
+            }, 2000)
+
+            isFirstPageLoad = false
+        }
+    } catch (e: Exception) {
+        Log.e(TAG, "Error in onPageFinished", e)
+    }
 }
-                    }
-                } catch (e: Exception) {
-                    Log.e(TAG, "Error in onPageFinished", e)
-                }
-            }
+
             
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 try {
