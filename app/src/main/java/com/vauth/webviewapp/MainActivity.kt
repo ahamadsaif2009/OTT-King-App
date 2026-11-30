@@ -193,17 +193,11 @@ class MainActivity : AppCompatActivity() {
                     setPadding(0, 20, 0, 0)
                 }
 
-                val subtitle = android.widget.TextView(context).apply {
-                    text = "Your Entertainment, Your Kingdom"
-                    setTextColor(android.graphics.Color.LTGRAY)
-                    textSize = 13f
-                    gravity = Gravity.CENTER
-                    setPadding(0, 8, 0, 0)
-                }
+                
 
                 content.addView(logo)
                 content.addView(title)
-                content.addView(subtitle)
+                
                 val credit = android.widget.TextView(context).apply {
     text = "PRODUCED BY"
     setTextColor(android.graphics.Color.LTGRAY)
