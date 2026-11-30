@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTT KING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
+header{padding:18px 16px;display:flex;align-items:center;justify-content:space-between;background:#101010;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:#f5c542;letter-spacing:1px}
+.search{font-size:23px;color:white}
+h2{font-size:19px;margin:25px 15px 12px}
+.hero{height:240px;margin:12px;border-radius:13px;padding:18px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#000 0%,#0005 60%,#0002),linear-gradient(135deg,#641c22,#17152c 55%,#d08a32)}
+.tag{font-size:11px;color:#f5c542;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:30px;margin:8px 0}
+.hero p{font-size:13px;color:#ddd;margin:0 0 14px}
+.play{background:#f5c542;color:#111;border:0;border-radius:5px;padding:11px 20px;font-weight:bold;width:max-content}
+.row{display:flex;gap:11px;overflow-x:auto;padding:0 15px 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 125px;scroll-snap-align:start}
+.poster{height:165px;border-radius:9px;display:flex;align-items:end;padding:10px;font-weight:bold;font-size:15px;background:linear-gradient(145deg,#40234c,#17121c 65%,#a45d32);box-shadow:inset 0 -65px 45px -25px #000}
+.card:nth-child(2) .poster{background:linear-gradient(145deg,#1b4c5b,#101722 65%,#9a4938)}
+.card:nth-child(3) .poster{background:linear-gradient(145deg,#75502a,#20151c 65%,#9c2639)}
+.card:nth-child(4) .poster{background:linear-gradient(145deg,#1d4b35,#111522 65%,#6a367f)}
+.card:nth-child(5) .poster{background:linear-gradient(145deg,#493b72,#111522 65%,#a34b32)}
+.card p{font-size:12px;margin:7px 2px;color:#ddd}
+.progress{height:3px;background:#555;margin-top:7px;border-radius:5px}
+.progress span{display:block;background:#f5c542;height:3px;width:45%;border-radius:5px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:13px 5px;border-top:1px solid #292929;z-index:8}
+.bottom div{text-align:center;font-size:11px;color:#aaa}
+.bottom b{display:block;font-size:19px;margin-bottom:4px;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 OTT KING</div>
+<div class="search">⌕</div>
+</header>
+
+<section class="hero">
+<div class="tag">★ FEATURED • TRENDING</div>
+<h1>THE BIG SHOW</h1>
+<p>Discover your next favourite entertainment.</p>
+<button class="play" onclick="alert('Add your video link to play content.')">▶ WATCH NOW</button>
+</section>
+
+<h2>Continue Watching</h2>
+<div class="row">
+<div class="card"><div class="poster">Continue 01</div><div class="progress"><span></span></div><p>Continue watching</p></div>
+<div class="card"><div class="poster">Continue 02</div><div class="progress"><span style="width:65%"></span></div><p>Continue watching</p></div>
+</div>
+
+<h2>🔥 Trending Now</h2>
+<div class="row">
+<div class="card"><div class="poster">TRENDING 01</div><p>Trending title 01</p></div>
+<div class="card"><div class="poster">TRENDING 02</div><p>Trending title 02</p></div>
+<div class="card"><div class="poster">TRENDING 03</div><p>Trending title 03</p></div>
+<div class="card"><div class="poster">TRENDING 04</div><p>Trending title 04</p></div>
+<div class="card"><div class="poster">TRENDING 05</div><p>Trending title 05</p></div>
+</div>
+
+<h2>⭐ Popular Movies</h2>
+<div class="row">
+<div class="card"><div class="poster">POPULAR 01</div><p>Popular title 01</p></div>
+<div class="card"><div class="poster">POPULAR 02</div><p>Popular title 02</p></div>
+<div class="card"><div class="poster">POPULAR 03</div><p>Popular title 03</p></div>
+<div class="card"><div class="poster">POPULAR 04</div><p>Popular title 04</p></div>
+</div>
+
+<h2>🆕 Latest Episodes</h2>
+<div class="row">
+<div class="card"><div class="poster">EPISODE 01</div><p>Latest episode 01</p></div>
+<div class="card"><div class="poster">EPISODE 02</div><p>Latest episode 02</p></div>
+<div class="card"><div class="poster">EPISODE 03</div><p>Latest episode 03</p></div>
+<div class="card"><div class="poster">EPISODE 04</div><p>Latest episode 04</p></div>
+</div>
+
+<h2>🎬 Recommended For You</h2>
+<div class="row">
+<div class="card"><div class="poster">PICK 01</div><p>Recommended 01</p></div>
+<div class="card"><div class="poster">PICK 02</div><p>Recommended 02</p></div>
+<div class="card"><div class="poster">PICK 03</div><p>Recommended 03</p></div>
+</div>
+
+<nav class="bottom">
+<div><b>⌂</b>Home</div>
+<div><b>⌕</b>Search</div>
+<div><b>▣</b>My List</div>
+<div><b>●</b>Profile</div>
+</nav>
+
+</body>
+</html>
