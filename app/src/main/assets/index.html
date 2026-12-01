@@ -47,6 +47,21 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
 .player-controls{width:100%;padding:15px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .player-controls select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:5px}
 .player-title{position:absolute;top:65px;left:18px;font-weight:bold}
+ .seek-controls{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ padding:12px;
+}
+.seek-controls button{
+ background:#222;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:12px 20px;
+ font-weight:bold;
+}
 .note{color:#aaa;font-size:12px;text-align:center;padding:0 18px 15px}
 </style>
 </head>
@@ -128,9 +143,7 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
  <div class="player-top">
   <button onclick="closePlayer()">✕ Back</button>
   <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
-   function seekVideo(seconds){
- const video = document.getElementById("video");
- if (!video || !isFinite(video.duration)) return;
+   
 
 
 <script>
