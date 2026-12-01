@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
     private var fabBack: FloatingActionButton? = null
     private var fabForward: FloatingActionButton? = null
     private var isVideoFullscreen = false
+    private var previousScreenBrightness = -1f
     private var gestureStartX = 0f
     private var gestureStartY = 0f
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
@@ -632,6 +633,7 @@ override fun onShowCustomView(
         }
 
         previousOrientation = requestedOrientation
+        previousScreenBrightness = window.attributes.screenBrightness
         previousSystemUiVisibility = window.decorView.systemUiVisibility
 
         customView = view
@@ -675,6 +677,10 @@ override fun onHideCustomView() {
 
         requestedOrientation = previousOrientation
         window.decorView.systemUiVisibility = previousSystemUiVisibility
+        val brightnessParams = window.attributes
+brightnessParams.screenBrightness = previousScreenBrightness
+window.attributes = brightnessParams
+previousScreenBrightness = -1f
 
         customViewCallback?.onCustomViewHidden()
 
