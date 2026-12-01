@@ -40,9 +40,7 @@ class MainActivity : AppCompatActivity() {
     private var progressBar: ProgressBar? = null
     private var container: FrameLayout? = null
     private var loadingOverlay: FrameLayout? = null
-    private var fabGithub: FloatingActionButton? = null
-    private var fabBack: FloatingActionButton? = null
-    private var fabForward: FloatingActionButton? = null
+    
     private var isVideoFullscreen = false
     private var previousScreenBrightness = -1f
     private var gestureStartX = 0f
