@@ -63,6 +63,13 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
  font-weight:bold;
 }
 .note{color:#aaa;font-size:12px;text-align:center;padding:0 18px 15px}
+ .video-loading{
+  display:none;
+  color:white;
+  text-align:center;
+  padding:12px;
+  font-size:14px;
+ }
 </style>
 </head>
 
@@ -76,9 +83,9 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
 <main id="homePage" class="page active" style="padding:0">
  <section class="hero">
   <div class="tag">OTT KING ORIGINAL</div>
-  <h1>THE BIG SHOW</h1>
-  <p>Your entertainment, your kingdom. Discover something amazing to watch.</p>
-  <button class="primary" onclick="playVideo('The Big Show','')">▶ &nbsp; WATCH NOW</button>
+  <h1>Trending</h1>
+  
+  <button class="primary" onclick="playVideo('Trending','')">▶ &nbsp; WATCH NOW</button>
  </section>
 
  <section class="section">
@@ -143,6 +150,37 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
  <div class="player-top">
   <button onclick="closePlayer()">✕ Back</button>
   <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+ </div>
+
+ <div class="player-title" id="playerTitle">OTT KING</div>
+
+ <video id="video" controls playsinline></video>
+<div id="videoLoading" class="video-loading">
+  Loading...
+</div>
+  <div id="videoError" style="display:none;text-align:center;color:white;padding:12px;">
+  <p>Video load nahi hua.</p>
+  <button onclick="retryVideo()">Retry</button>
+  </div>
+ <div class="seek-controls">
+  <button onclick="seekVideo(-10)">⏪ 10s</button>
+  <button onclick="seekVideo(10)">10s ⏩</button>
+ </div>
+
+ <div class="player-controls">
+  <label>Quality</label>
+  <select id="quality" onchange="changeQuality()">
+   <option value="auto">Auto</option>
+   <option value="480">480p</option>
+   <option value="720">720p</option>
+   <option value="1080">1080p</option>
+  </select>
+ </div>
+
+ <div class="note" id="qualityNote">
+  Quality selection requires a compatible video source.
+ </div>
+ </div>
    
 
 
@@ -235,24 +273,57 @@ function playVideo(title,url,startAt=0){
  currentTitle=title;
  currentUrl=url;
  resumeAt=startAt;
+
  document.getElementById("playerTitle").textContent=title;
  document.getElementById("player").classList.add("show");
+
  const video=document.getElementById("video");
+ const loading=document.getElementById("videoLoading");
+
  video.pause();
  video.removeAttribute("src");
  video.load();
+
+ loading.style.display="none";
+ document.getElementById("videoError").style.display="none";
+
+ video.onwaiting=function(){
+  loading.style.display="block";
+ };
+
+ video.onplaying=function(){
+  loading.style.display="none";
+ };
+
+ video.oncanplay=function(){
+  loading.style.display="none";
+ };
+
+ video.onerror=function(){
+  loading.style.display="none";
+  document.getElementById("videoError").style.display="block";
+};
+
  if(url){
+  loading.style.display="block";
   video.src=url;
   video.load();
+
   video.addEventListener("loadedmetadata",function onReady(){
    video.removeEventListener("loadedmetadata",onReady);
    video.currentTime=startAt||0;
-   video.play().catch(()=>{});
+   video.play().catch(()=>{
+    loading.style.display="none";
+   });
   });
  }else{
   document.getElementById("qualityNote").textContent="Video source not added yet. Add an authorised video URL to enable playback.";
  }
 }
+ function retryVideo(){
+ document.getElementById("videoError").style.display="none";
+ playVideo(currentTitle,currentUrl,resumeAt);
+ }
 function seekVideo(seconds){
  const video = document.getElementById("video");
  if (!video || !isFinite(video.duration)) return;
