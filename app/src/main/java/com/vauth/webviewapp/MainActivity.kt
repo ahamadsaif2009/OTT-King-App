@@ -613,39 +613,7 @@ override fun onPageFinished(view: WebView?, url: String?) {
             }
             
             
-// Handle fullscreen video
-private var customView: View? = null
-private var customViewCallback: CustomViewCallback? = null
-private var previousOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-private var previousSystemUiVisibility = 0
 
-override fun onShowCustomView(
-    view: View?,
-    callback: CustomViewCallback?
-) {
-    try {
-        if (view == null) return
-
-        if (customView != null) {
-            onHideCustomView()
-        }
-
-        previousOrientation = requestedOrientation
-        previousSystemUiVisibility =
-            window.decorView.systemUiVisibility
-
-        customView = view
-        isVideoFullscreen = true
-        customViewCallback = callback
-
-        requestedOrientation =
-            android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-
-        window.decorView.systemUiVisibility = (
-            View.SYSTEM_UI_FLAG_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
-            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
 // Handle fullscreen video
 private var customView: View? = null
 private var customViewCallback: CustomViewCallback? = null
