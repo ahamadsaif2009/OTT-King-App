@@ -53,6 +53,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Decode signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ottking-upload.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/ottking-upload.jks" >> "$GITHUB_ENV"
+
       - name: Download icon
         shell: bash
         run: |
@@ -78,7 +87,6 @@ jobs:
           convert icon_original.png -resize 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           convert icon_original.png -resize 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
-      
       - name: Configure app
         env:
           SAFE_APP_NAME: ${{ inputs.app_name }}
@@ -103,18 +111,23 @@ jobs:
           )
           manifest.write_text(text, encoding="utf-8")
           PY
-          
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
 
-      - name: Build APK
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Build signed Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: OTT-King-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+          
