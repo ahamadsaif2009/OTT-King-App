@@ -646,6 +646,38 @@ override fun onShowCustomView(
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
             View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+// Handle fullscreen video
+private var customView: View? = null
+private var customViewCallback: CustomViewCallback? = null
+private var previousOrientation = requestedOrientation
+private var previousSystemUiVisibility = window.decorView.systemUiVisibility
+
+override fun onShowCustomView(
+    view: View?,
+    callback: CustomViewCallback?
+) {
+    try {
+        if (view == null) return
+
+        if (customView != null) {
+            onHideCustomView()
+        }
+
+        previousOrientation = requestedOrientation
+        previousSystemUiVisibility = window.decorView.systemUiVisibility
+
+        customView = view
+        isVideoFullscreen = true
+        customViewCallback = callback
+
+        requestedOrientation =
+            android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         )
@@ -674,28 +706,6 @@ override fun onHideCustomView() {
         webView?.visibility = View.VISIBLE
 
         requestedOrientation = previousOrientation
-
-        window.decorView.systemUiVisibility =
-            previousSystemUiVisibility
-
-        customViewCallback?.onCustomViewHidden()
-
-        customView = null
-        isVideoFullscreen = false
-        customViewCallback = null
-
-    } catch (e: Exception) {
-        Log.e(TAG, "Error hiding custom view", e)
-    }
-}
-
-        customView?.let {
-            container?.removeView(it)
-        }
-
-        webView?.visibility = View.VISIBLE
-
-        requestedOrientation = previousOrientation
         window.decorView.systemUiVisibility = previousSystemUiVisibility
 
         customViewCallback?.onCustomViewHidden()
@@ -708,18 +718,6 @@ override fun onHideCustomView() {
         Log.e(TAG, "Error hiding custom view", e)
     }
 }
-            
-            override fun onHideCustomView() {
-                try {
-                    container?.removeView(customView)
-                    webView?.visibility = View.VISIBLE
-                    customViewCallback?.onCustomViewHidden()
-                    customView = null
-                    customViewCallback = null
-                } catch (e: Exception) {
-                    Log.e(TAG, "Error hiding custom view", e)
-                }
-            }
             
             // Handle permission requests (camera, microphone)
             override fun onPermissionRequest(request: PermissionRequest?) {
