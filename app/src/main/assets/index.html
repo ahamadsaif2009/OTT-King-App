@@ -240,7 +240,15 @@ function playVideo(title,url,startAt=0){
   document.getElementById("qualityNote").textContent="Video source not added yet. Add an authorised video URL to enable playback.";
  }
 }
+function seekVideo(seconds){
+ const video = document.getElementById("video");
+ if (!video || !isFinite(video.duration)) return;
 
+ video.currentTime = Math.max(
+  0,
+  Math.min(video.duration, video.currentTime + seconds)
+ );
+}
 function resumeVideo(title){
  const item=history.find(x=>x.title===title);
  if(item)playVideo(item.title,item.url,item.time);
