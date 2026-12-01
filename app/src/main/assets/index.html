@@ -83,12 +83,17 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
   <div class="cards" id="popular"></div>
  </section>
 
+<div class="player" id="player">
+ <div class="player-top">
+  <button onclick="closePlayer()">✕ Back</button>
+  <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+ </div>
+
  <section class="section">
   <h2>📺 Latest Episodes</h2>
   <div class="cards" id="episodes"></div>
  </section>
 </main>
-
 <section id="searchPage" class="page">
  <h2>Search</h2>
  <input id="searchInput" class="searchbox" placeholder="Search movies or episodes..." oninput="searchItems()">
@@ -118,24 +123,15 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
  <button class="nav" onclick="showPage('profilePage',this)"><b>◉</b>Profile</button>
 </nav>
 
-<div class="player" id="player">
+
+ <div class="player" id="player">
  <div class="player-top">
   <button onclick="closePlayer()">✕ Back</button>
   <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
- </div>
- <div class="player-title" id="playerTitle">OTT KING</div>
- <video id="video" controls playsinline></video>
- <div class="player-controls">
-  <label>Quality</label>
-  <select id="quality" onchange="changeQuality()">
-   <option value="auto">Auto</option>
-   <option value="480">480p</option>
-   <option value="720">720p</option>
-   <option value="1080">1080p</option>
-  </select>
- </div>
- <div class="note" id="qualityNote">Quality selection requires a compatible video source.</div>
-</div>
+   function seekVideo(seconds){
+ const video = document.getElementById("video");
+ if (!video || !isFinite(video.duration)) return;
+
 
 <script>
 const catalogue = [
