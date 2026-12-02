@@ -1,415 +1,250 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>OTT KING</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
-header{height:60px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;background:#090909;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:900;color:#e8bd58;letter-spacing:1px}
-.logo span{color:white}
-.header-btn{background:none;border:0;color:white;font-size:23px;padding:8px}
-.hero{height:390px;padding:35px 20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#080808 2%,transparent 90%),linear-gradient(90deg,#080808aa,transparent),linear-gradient(135deg,#402b13,#171717 55%,#080808)}
-.tag{color:#e8bd58;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
-.hero h1{font-size:39px;font-weight:900;margin-bottom:10px}
-.hero p{color:#ccc;font-size:14px;max-width:290px;line-height:1.5;margin-bottom:18px}
-.primary{background:#e8bd58;color:#111;border:0;border-radius:5px;padding:12px 23px;font-size:14px;font-weight:bold}
-.section{padding:22px 0 4px}
-.section h2{font-size:18px;margin:0 16px 14px}
-.cards{display:flex;gap:12px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.card{flex:0 0 132px;cursor:pointer}
-.poster{height:178px;border-radius:7px;background:linear-gradient(145deg,#44321c,#171717 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:900;font-size:17px;color:#e8bd58;position:relative;overflow:hidden}
-.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0008,transparent)}
-.poster span{z-index:1}
-.card p{font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.progress{height:3px;background:#444;margin-top:7px;border-radius:5px}
-.progress i{display:block;height:100%;background:#e8bd58;width:0}
+:root{--gold:#e8bd58;--bg:#080808;--panel:#151515;--muted:#aaa}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:76px}
+button{font:inherit;cursor:pointer}
+header{height:60px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;background:#090909;position:sticky;top:0;z-index:10;border-bottom:1px solid #191919}
+.logo{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}.logo span{color:white}
+.header-btn{background:none;border:0;color:white;font-size:25px;padding:8px}
+.hero{min-height:390px;padding:30px 20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#080808 3%,transparent 90%),linear-gradient(90deg,#080808dd,transparent 90%),radial-gradient(ellipse at 70% 25%,#72502b,#211a12 45%,#080808 85%)}
+.tag{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-size:38px;font-weight:900;margin-bottom:9px}.hero p{color:#ccc;font-size:14px;max-width:300px;line-height:1.5;margin-bottom:17px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary,.secondary{border:0;border-radius:5px;padding:12px 19px;font-size:14px;font-weight:bold}
+.primary{background:var(--gold);color:#111}.secondary{background:#ffffff20;color:white;border:1px solid #ffffff40}
+.section{padding:22px 0 4px}.section h2{font-size:18px;margin:0 16px 14px}
+.cards{display:flex;gap:12px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 132px;min-width:0;cursor:pointer}
+.poster{height:178px;border-radius:7px;background:linear-gradient(145deg,#594326,#171717 75%);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:900;font-size:16px;color:var(--gold);position:relative;overflow:hidden;border:1px solid #ffffff12}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 70%)}
+.poster span{z-index:1}.card p{font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.mini-btn{background:none;color:var(--gold);border:0;padding-top:7px;font-size:12px}
+.progress{height:3px;background:#444;margin-top:7px;border-radius:5px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold)}
 .bottom{position:fixed;bottom:0;left:0;right:0;height:65px;background:#111;border-top:1px solid #292929;display:flex;justify-content:space-around;align-items:center;z-index:20}
-.nav{background:none;border:0;color:#999;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.nav b{font-size:20px;font-weight:normal}
-.nav.active{color:#e8bd58}
-.page{display:none;padding:22px 16px}
-.page.active{display:block}
+.nav{background:none;border:0;color:#999;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}.nav b{font-size:20px;font-weight:normal}.nav.active{color:var(--gold)}
+.page{display:none;padding:22px 16px}.page.active{display:block}
 .searchbox{width:100%;padding:14px;border-radius:7px;border:1px solid #444;background:#171717;color:white;font-size:15px;margin:15px 0}
-.empty{color:#999;text-align:center;padding:45px 10px;font-size:14px}
-.profile-box{background:#171717;padding:22px;border-radius:10px;margin-top:20px}
-.profile-box h2{color:#e8bd58;margin-bottom:10px}
-.player{display:none;position:fixed;inset:0;background:#000;z-index:50;align-items:center;justify-content:center;flex-direction:column}
-.player.show{display:flex}
-.player video{width:100%;max-height:75vh;background:#000}
+.empty{color:#999;text-align:center;padding:40px 10px;font-size:14px}
+.profile-box{background:var(--panel);padding:22px;border-radius:10px;margin-top:20px;line-height:1.7}.profile-box h2{color:var(--gold);margin-bottom:10px}
+.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.grid-cards .card{width:100%;min-width:0}.grid-cards .poster{height:auto;aspect-ratio:2/3}
+.details{display:none;position:fixed;inset:0;background:#080808;z-index:40;overflow-y:auto;padding-bottom:30px}
+.details.show{display:block}.details-art{height:300px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#080808 0%,#08080855 70%),radial-gradient(ellipse at 65% 30%,#76542d,#211a12 65%,#080808)}
+.details-top{display:flex;justify-content:space-between;margin-bottom:auto}.details-top button{background:#111b;color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:20px}
+.details h1{font-size:30px;margin-bottom:8px}.meta{color:#bbb;font-size:13px;margin:8px 0 14px}.description{color:#ccc;font-size:14px;line-height:1.55;padding:18px}
+.details-actions{display:flex;gap:10px;padding:0 18px 15px}.details-section{padding:12px 18px}.details-section h3{margin-bottom:12px}
+.season-select{width:100%;background:#1b1b1b;color:#fff;border:1px solid #444;border-radius:6px;padding:12px}
+.episode{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #292929;align-items:center}.episode-art{width:112px;height:66px;border-radius:5px;background:linear-gradient(135deg,#594326,#171717);display:grid;place-items:center;color:var(--gold);flex-shrink:0}.episode-info{font-size:13px;color:#bbb;line-height:1.5}.episode-info strong{display:block;color:white;font-size:14px;margin-bottom:4px}
+.player{display:none;position:fixed;inset:0;background:#000;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding-top:65px}
+.player.show{display:flex}.player video{width:100%;max-height:65vh;background:#000}
 .player-top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .player-top button,.player-controls button{background:#222;color:white;border:0;padding:10px;border-radius:5px}
+.player-title{position:absolute;top:65px;left:18px;font-weight:bold}
+.seek-controls{width:100%;display:flex;justify-content:center;gap:15px;padding:12px}
+.seek-controls button{background:#222;color:white;border:0;border-radius:7px;padding:12px 20px;font-weight:bold}
 .player-controls{width:100%;padding:15px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .player-controls select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:5px}
-.player-title{position:absolute;top:65px;left:18px;font-weight:bold}
- .seek-controls{
- width:100%;
- display:flex;
- justify-content:center;
- gap:15px;
- padding:12px;
-}
-.seek-controls button{
- background:#222;
- color:white;
- border:0;
- border-radius:7px;
- padding:12px 20px;
- font-weight:bold;
-}
 .note{color:#aaa;font-size:12px;text-align:center;padding:0 18px 15px}
- .video-loading{
-  display:none;
-  color:white;
-  text-align:center;
-  padding:12px;
-  font-size:14px;
- }
+.video-loading{display:none;color:white;text-align:center;padding:12px;font-size:14px}
+@media(min-width:700px){.hero{height:480px;padding-left:5vw}.card{flex-basis:155px}.poster{height:215px}.grid-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.details-art{height:400px;padding-left:5vw}.description{max-width:760px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">👑 OTT <span>KING</span></div>
- <button class="header-btn" onclick="openSearch()">⌕</button>
-</header>
+<header><div class="logo">👑 OTT <span>KING</span></div><button class="header-btn" onclick="goSearch()">⌕</button></header>
 
 <main id="homePage" class="page active" style="padding:0">
- <section class="hero">
-  <div class="tag">OTT KING ORIGINAL</div>
-  <h1>Trending</h1>
-  
-  <button class="primary" onclick="playVideo('Trending','')">▶ &nbsp; WATCH NOW</button>
- </section>
-
- <section class="section">
-  <h2>Continue Watching</h2>
-  <div class="cards" id="continueCards">
-   <div class="empty">Your watch history will appear here.</div>
-  </div>
- </section>
-
- <section class="section">
-  <h2>🔥 Trending Now</h2>
-  <div class="cards" id="trending"></div>
- </section>
-
- <section class="section">
-  <h2>🎬 Popular Movies</h2>
-  <div class="cards" id="popular"></div>
- </section>
-
-
-
- <section class="section">
-  <h2>📺 Latest Episodes</h2>
-  <div class="cards" id="episodes"></div>
- </section>
-</main>
-<section id="searchPage" class="page">
- <h2>Search</h2>
- <input id="searchInput" class="searchbox" placeholder="Search movies or episodes..." oninput="searchItems()">
- <div class="cards" id="searchResults" style="flex-wrap:wrap;padding:0"></div>
- <div id="searchEmpty" class="empty">Search for your favourite content.</div>
-</section>
-
-<section id="listPage" class="page">
- <h2>My List</h2>
- <div class="cards" id="myListCards" style="flex-wrap:wrap;padding:0"></div>
- <div id="listEmpty" class="empty">Your saved titles will appear here.</div>
-</section>
-
-<section id="profilePage" class="page">
- <h2>My Profile</h2>
- <div class="profile-box">
-  <h2>👑 OTT KING</h2>
-  <p>Welcome to your entertainment kingdom.</p>
-  <p style="margin-top:15px;color:#aaa">Version 1.0</p>
+<section class="hero">
+ <div class="tag">OTT KING • ENTERTAINMENT</div>
+ <h1>Discover Movies</h1>
+ <p>Explore movies and series in your entertainment kingdom.</p>
+ <div class="hero-actions">
+  <button class="primary" onclick="showFeatured()">▶ &nbsp; EXPLORE NOW</button>
+  <button class="secondary" onclick="goSearch()">⌕ &nbsp; SEARCH</button>
  </div>
 </section>
+<section class="section"><h2>Continue Watching</h2><div class="cards" id="continueCards"><div class="empty">Your watch history will appear here.</div></div></section>
+<section class="section"><h2>🔥 Trending Now</h2><div class="cards" id="trending"></div></section>
+<section class="section"><h2>🎬 Popular Movies</h2><div class="cards" id="popular"></div></section>
+<section class="section"><h2>📺 Web Series</h2><div class="cards" id="series"></div></section>
+<section class="section"><h2>✨ Latest Episodes</h2><div class="cards" id="episodes"></div></section>
+</main>
+
+<section id="searchPage" class="page"><h2>Search</h2><input id="searchInput" class="searchbox" placeholder="Search movies or series..." oninput="searchItems()"><div class="grid-cards" id="searchResults"></div><div id="searchEmpty" class="empty">Search for your favourite content.</div></section>
+<section id="listPage" class="page"><h2>My List</h2><div class="grid-cards" id="myListCards"></div><div id="listEmpty" class="empty">Your saved titles will appear here.</div></section>
+<section id="profilePage" class="page"><h2>My Profile</h2><div class="profile-box"><h2>👑 OTT KING</h2><p>Welcome to your entertainment kingdom.</p><p style="margin-top:12px;color:#aaa">Version 1.1</p><p style="color:#aaa">Free entertainment experience.</p></div></section>
 
 <nav class="bottom">
- <button class="nav active" onclick="showPage('homePage',this)"><b>⌂</b>Home</button>
- <button class="nav" onclick="showPage('searchPage',this);openSearch()"><b>⌕</b>Search</button>
- <button class="nav" onclick="showPage('listPage',this);renderList()"><b>♡</b>My List</button>
- <button class="nav" onclick="showPage('profilePage',this)"><b>◉</b>Profile</button>
+<button class="nav active" onclick="showPage('homePage',this)"><b>⌂</b>Home</button>
+<button class="nav" onclick="goSearch(this)"><b>⌕</b>Search</button>
+<button class="nav" onclick="showPage('listPage',this);renderList()"><b>♡</b>My List</button>
+<button class="nav" onclick="showPage('profilePage',this)"><b>◉</b>Profile</button>
 </nav>
 
-
- <div class="player" id="player">
- <div class="player-top">
-  <button onclick="closePlayer()">✕ Back</button>
-  <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+<section class="details" id="detailsPage">
+ <div class="details-art" id="detailsArt">
+  <div class="details-top"><button onclick="closeDetails()">←</button><button onclick="closeDetails()">✕</button></div>
+  <div class="tag" id="detailCategory">OTT KING</div><h1 id="detailTitle">Title</h1><div class="meta" id="detailMeta"></div>
  </div>
+ <div class="details-actions"><button class="primary" id="detailPlay">▶ PLAY</button><button class="secondary" id="detailSave">＋ MY LIST</button></div>
+ <p class="description" id="detailDescription"></p>
+ <div class="details-section" id="seasonArea" style="display:none"><h3>Seasons & Episodes</h3><select class="season-select" id="seasonSelect" onchange="renderEpisodes()"><option value="1">Season 1</option></select><div id="episodeList"></div></div>
+ <div class="details-section"><h3>More Like This</h3><div class="cards" id="relatedCards"></div></div>
+</section>
 
+<div class="player" id="player">
+ <div class="player-top"><button onclick="closePlayer()">✕ Back</button><button onclick="toggleFullscreen()">⛶ Fullscreen</button></div>
  <div class="player-title" id="playerTitle">OTT KING</div>
-
  <video id="video" controls playsinline></video>
-<div id="videoLoading" class="video-loading">
-  Loading...
+ <div id="videoLoading" class="video-loading">Loading...</div>
+ <div id="videoError" style="display:none;text-align:center;color:white;padding:12px"><p>Video load nahi hua.</p><button onclick="retryVideo()">Retry</button></div>
+ <div class="seek-controls"><button onclick="seekVideo(-10)">⏪ 10s</button><button onclick="seekVideo(10)">10s ⏩</button></div>
+ <div class="player-controls"><label>Quality</label><select id="quality" onchange="changeQuality()"><option value="auto">Auto</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option></select></div>
+ <div class="note" id="qualityNote">Quality selection requires a compatible video source.</div>
 </div>
-  <div id="videoError" style="display:none;text-align:center;color:white;padding:12px;">
-  <p>Video load nahi hua.</p>
-  <button onclick="retryVideo()">Retry</button>
-  </div>
- <div class="seek-controls">
-  <button onclick="seekVideo(-10)">⏪ 10s</button>
-  <button onclick="seekVideo(10)">10s ⏩</button>
- </div>
-
- <div class="player-controls">
-  <label>Quality</label>
-  <select id="quality" onchange="changeQuality()">
-   <option value="auto">Auto</option>
-   <option value="480">480p</option>
-   <option value="720">720p</option>
-   <option value="1080">1080p</option>
-  </select>
- </div>
-
- <div class="note" id="qualityNote">
-  Quality selection requires a compatible video source.
- </div>
- </div>
-   
-
 
 <script>
-const catalogue = [
- {title:"Trending Show",category:"trending"},
- {title:"Action Movie",category:"trending"},
- {title:"The Big Show",category:"trending"},
- {title:"Popular Movie",category:"popular"},
- {title:"Adventure Film",category:"popular"},
- {title:"Drama Series",category:"popular"},
- {title:"Latest Episode 1",category:"episodes"},
- {title:"Latest Episode 2",category:"episodes"},
- {title:"New Series",category:"episodes"}
+const catalogue=[
+ {id:1,title:"Trending Show",category:"trending",type:"Series",year:"2026",rating:"—",description:"Details and synopsis will appear here when the catalogue is connected to TMDB.",seasons:2},
+ {id:2,title:"Action Movie",category:"trending",type:"Movie",year:"2026",rating:"—",description:"Movie information will be loaded from the connected metadata service."},
+ {id:3,title:"The Big Show",category:"trending",type:"Series",year:"2025",rating:"—",description:"Series information will be loaded from the connected metadata service.",seasons:1},
+ {id:4,title:"Popular Movie",category:"popular",type:"Movie",year:"2025",rating:"—",description:"Movie information will be loaded from the connected metadata service."},
+ {id:5,title:"Adventure Film",category:"popular",type:"Movie",year:"2024",rating:"—",description:"Movie information will be loaded from the connected metadata service."},
+ {id:6,title:"Drama Series",category:"series",type:"Series",year:"2025",rating:"—",description:"Series information will be loaded from the connected metadata service.",seasons:3},
+ {id:7,title:"Latest Episode 1",category:"episodes",type:"Series",year:"2026",rating:"—",description:"Episode details will appear when series metadata is connected.",seasons:1},
+ {id:8,title:"Latest Episode 2",category:"episodes",type:"Series",year:"2026",rating:"—",description:"Episode details will appear when series metadata is connected.",seasons:1}
 ];
-
-let savedList = JSON.parse(localStorage.getItem("ottMyList") || "[]");
-let history = JSON.parse(localStorage.getItem("ottHistory") || "[]");
-let currentTitle = "";
-let currentUrl = "";
-let resumeAt = 0;
-
+let savedList=JSON.parse(localStorage.getItem("ottMyList")||"[]");
+let history=JSON.parse(localStorage.getItem("ottHistory")||"[]");
+let currentTitle="",currentUrl="",resumeAt=0,currentDetail=null;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function makeCard(item){
- const safeTitle = item.title.replace(/'/g,"\\'");
- const saved = savedList.includes(item.title);
- return `<div class="card">
-  <div class="poster" onclick="playVideo('${safeTitle}','')"><span>${item.title}</span></div>
-  <p>${item.title}</p>
-  <button style="background:none;color:#e8bd58;border:0;padding-top:7px" onclick="toggleList('${safeTitle}')">${saved?'♥ Saved':'+ My List'}</button>
- </div>`;
+ const saved=savedList.includes(item.title);
+ return `<div class="card"><div class="poster" onclick="openDetails(${item.id})"><span>${esc(item.title)}</span></div><p>${esc(item.title)}</p><div class="card-actions"><button class="mini-btn" onclick="toggleList(${item.id})">${saved?'♥ Saved':'+ My List'}</button><button class="mini-btn" onclick="openDetails(${item.id})">Details</button></div></div>`;
 }
-
 function renderCatalogue(){
- ["trending","popular","episodes"].forEach(category=>{
-  document.getElementById(category).innerHTML =
-   catalogue.filter(x=>x.category===category).map(makeCard).join("");
+ ["trending","popular","series","episodes"].forEach(cat=>{
+  document.getElementById(cat).innerHTML=catalogue.filter(x=>x.category===cat).map(makeCard).join("");
  });
 }
-
 function showPage(id,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
  if(button)button.classList.add("active");
 }
-
-function openSearch(){
- const field=document.getElementById("searchInput");
- if(field)field.focus();
+function goSearch(button){
+ showPage("searchPage",button||document.querySelectorAll(".nav")[1]);
+ document.getElementById("searchInput").focus();
 }
-
 function searchItems(){
  const q=document.getElementById("searchInput").value.toLowerCase();
  const results=catalogue.filter(x=>x.title.toLowerCase().includes(q));
  document.getElementById("searchResults").innerHTML=results.map(makeCard).join("");
  document.getElementById("searchEmpty").style.display=results.length?"none":"block";
 }
-
-function toggleList(title){
- savedList=savedList.includes(title)?savedList.filter(x=>x!==title):[...savedList,title];
+function toggleList(id){
+ const item=catalogue.find(x=>x.id===id);if(!item)return;
+ savedList=savedList.includes(item.title)?savedList.filter(x=>x!==item.title):[...savedList,item.title];
  localStorage.setItem("ottMyList",JSON.stringify(savedList));
- renderCatalogue();
- renderList();
- searchItems();
+ renderCatalogue();renderList();searchItems();
+ if(currentDetail&&currentDetail.id===id)updateDetailSave();
 }
-
 function renderList(){
  const items=catalogue.filter(x=>savedList.includes(x.title));
  document.getElementById("myListCards").innerHTML=items.map(makeCard).join("");
  document.getElementById("listEmpty").style.display=items.length?"none":"block";
 }
-
+function openDetails(id){
+ const item=catalogue.find(x=>x.id===id);if(!item)return;currentDetail=item;
+ document.getElementById("detailTitle").textContent=item.title;
+ document.getElementById("detailCategory").textContent=item.type.toUpperCase();
+ document.getElementById("detailMeta").textContent=`${item.year}  •  ${item.type}  •  Rating ${item.rating}`;
+ document.getElementById("detailDescription").textContent=item.description;
+ document.getElementById("detailPlay").onclick=()=>playVideo(item.title,"");
+ document.getElementById("detailSave").onclick=()=>toggleList(item.id);
+ updateDetailSave();
+ const seasonArea=document.getElementById("seasonArea");
+ seasonArea.style.display=item.seasons?"block":"none";
+ if(item.seasons){
+  document.getElementById("seasonSelect").innerHTML=Array.from({length:item.seasons},(_,i)=>`<option value="${i+1}">Season ${i+1}</option>`).join("");
+  renderEpisodes();
+ }
+ document.getElementById("relatedCards").innerHTML=catalogue.filter(x=>x.id!==id).slice(0,5).map(makeCard).join("");
+ document.getElementById("detailsPage").classList.add("show");
+}
+function updateDetailSave(){
+ if(!currentDetail)return;
+ const saved=savedList.includes(currentDetail.title);
+ document.getElementById("detailSave").textContent=saved?"♥ SAVED":"+ MY LIST";
+}
+function renderEpisodes(){
+ const season=document.getElementById("seasonSelect").value;
+ document.getElementById("episodeList").innerHTML=[1,2,3].map(n=>`<div class="episode"><div class="episode-art">▶</div><div class="episode-info"><strong>Episode ${n}</strong>Season ${season} • Video source not added yet</div></div>`).join("");
+}
+function closeDetails(){document.getElementById("detailsPage").classList.remove("show");}
+function showFeatured(){openDetails(1);}
 function renderHistory(){
  const box=document.getElementById("continueCards");
- if(!history.length){
-  box.innerHTML='<div class="empty">Your watch history will appear here.</div>';
-  return;
- }
- box.innerHTML=history.map(item=>{
-  const safeTitle=item.title.replace(/'/g,"\\'");
-  return `<div class="card" onclick="resumeVideo('${safeTitle}')">
-   <div class="poster"><span>▶ ${item.title}</span></div>
-   <p>${item.title}</p>
-   <div class="progress"><i style="width:${item.duration?Math.min(100,item.time/item.duration*100):0}%"></i></div>
-  </div>`;
- }).join("");
+ if(!history.length){box.innerHTML='<div class="empty">Your watch history will appear here.</div>';return;}
+ box.innerHTML=history.map(item=>`<div class="card" onclick="resumeVideo('${esc(item.title).replace(/'/g,"\\'")}')"><div class="poster"><span>▶ ${esc(item.title)}</span></div><p>${esc(item.title)}</p><div class="progress"><i style="width:${item.duration?Math.min(100,item.time/item.duration*100):0}%"></i></div></div>`).join("");
 }
-
 function playVideo(title,url,startAt=0){
- currentTitle=title;
- currentUrl=url;
- resumeAt=startAt;
-
+ currentTitle=title;currentUrl=url;resumeAt=startAt;
  document.getElementById("playerTitle").textContent=title;
  document.getElementById("player").classList.add("show");
-
- const video=document.getElementById("video");
- const loading=document.getElementById("videoLoading");
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- loading.style.display="none";
- document.getElementById("videoError").style.display="none";
-
- video.onwaiting=function(){
-  loading.style.display="block";
- };
-
- video.onplaying=function(){
-  loading.style.display="none";
- };
-
- video.oncanplay=function(){
-  loading.style.display="none";
- };
-
- video.onerror=function(){
-  loading.style.display="none";
-  document.getElementById("videoError").style.display="block";
-};
-
+ const video=document.getElementById("video"),loading=document.getElementById("videoLoading");
+ video.pause();video.removeAttribute("src");video.load();
+ loading.style.display="none";document.getElementById("videoError").style.display="none";
+ video.onwaiting=()=>loading.style.display="block";
+ video.onplaying=()=>loading.style.display="none";
+ video.oncanplay=()=>loading.style.display="none";
+ video.onerror=()=>{loading.style.display="none";document.getElementById("videoError").style.display="block";};
  if(url){
-  loading.style.display="block";
-  video.src=url;
-  video.load();
-
-  video.addEventListener("loadedmetadata",function onReady(){
-   video.removeEventListener("loadedmetadata",onReady);
-   video.currentTime=startAt||0;
-   video.play().catch(()=>{
-    loading.style.display="none";
-   });
-  });
+  loading.style.display="block";video.src=url;video.load();
+  video.addEventListener("loadedmetadata",function ready(){video.removeEventListener("loadedmetadata",ready);video.currentTime=startAt||0;video.play().catch(()=>loading.style.display="none");});
  }else{
-  document.getElementById("qualityNote").textContent="Video source not added yet. Add an authorised video URL to enable playback.";
+  document.getElementById("qualityNote").textContent="Video source not added yet. Playback will work after an authorised video source is connected.";
  }
 }
- function retryVideo(){
- document.getElementById("videoError").style.display="none";
- playVideo(currentTitle,currentUrl,resumeAt);
- }
-function seekVideo(seconds){
- const video = document.getElementById("video");
- if (!video || !isFinite(video.duration)) return;
-
- video.currentTime = Math.max(
-  0,
-  Math.min(video.duration, video.currentTime + seconds)
- );
-}
-function resumeVideo(title){
- const item=history.find(x=>x.title===title);
- if(item)playVideo(item.title,item.url,item.time);
-}
-
+function retryVideo(){document.getElementById("videoError").style.display="none";playVideo(currentTitle,currentUrl,resumeAt);}
+function seekVideo(seconds){const v=document.getElementById("video");if(!v||!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+seconds));}
+function resumeVideo(title){const item=history.find(x=>x.title===title);if(item)playVideo(item.title,item.url,item.time);}
 function saveProgress(){
- const video=document.getElementById("video");
- if(!currentTitle||!currentUrl||!video.duration||!isFinite(video.duration))return;
+ const v=document.getElementById("video");if(!currentTitle||!currentUrl||!v.duration||!isFinite(v.duration))return;
  history=history.filter(x=>x.title!==currentTitle);
- if(!video.ended){
-  history.unshift({title:currentTitle,url:currentUrl,time:video.currentTime,duration:video.duration});
- }
- localStorage.setItem("ottHistory",JSON.stringify(history));
- renderHistory();
+ if(!v.ended)history.unshift({title:currentTitle,url:currentUrl,time:v.currentTime,duration:v.duration});
+ localStorage.setItem("ottHistory",JSON.stringify(history));renderHistory();
 }
-
 function closePlayer(){
- const video=document.getElementById("video");
- saveProgress();
- video.pause();
- document.getElementById("player").classList.remove("show");
+ const v=document.getElementById("video");saveProgress();v.pause();document.getElementById("player").classList.remove("show");
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 }
-
 function toggleFullscreen(){
- const player=document.getElementById("player");
- if(!document.fullscreenElement){
-  player.requestFullscreen?.().catch(()=>{});
- }else{
-  document.exitFullscreen?.();
- }
+ const p=document.getElementById("player");
+ if(!document.fullscreenElement)p.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();
 }
-// Double tap video center to Play/Pause
-let lastTapTime = 0;
-
-const playerVideo = document.getElementById("video");
-
-playerVideo.addEventListener("touchend", function(event) {
- const now = Date.now();
- const rect = playerVideo.getBoundingClientRect();
- const touch = event.changedTouches[0];
-
- const x = touch.clientX - rect.left;
- const y = touch.clientY - rect.top;
-
- const inCenter =
-  x > rect.width * 0.25 &&
-  x < rect.width * 0.75 &&
-  y > rect.height * 0.25 &&
-  y < rect.height * 0.75;
-
- if (inCenter && now - lastTapTime < 350) {
-  if (playerVideo.paused) {
-   playerVideo.play().catch(()=>{});
-  } else {
-   playerVideo.pause();
-  }
-  lastTapTime = 0;
- } else {
-  lastTapTime = now;
- }
+let lastTapTime=0;const playerVideo=document.getElementById("video");
+playerVideo.addEventListener("touchend",function(event){
+ const now=Date.now(),rect=playerVideo.getBoundingClientRect(),touch=event.changedTouches[0];
+ const x=touch.clientX-rect.left,y=touch.clientY-rect.top;
+ const center=x>rect.width*.25&&x<rect.width*.75&&y>rect.height*.25&&y<rect.height*.75;
+ if(center&&now-lastTapTime<350){if(playerVideo.paused)playerVideo.play().catch(()=>{});else playerVideo.pause();lastTapTime=0;}else lastTapTime=now;
 });
 function changeQuality(){
  const choice=document.getElementById("quality").value;
- document.getElementById("qualityNote").textContent =
-  choice==="auto"?"Auto quality selected. Compatible source required.":
-  choice+"p selected. This resolution must be available in the video source.";
+ document.getElementById("qualityNote").textContent=choice==="auto"?"Auto quality selected. A compatible multi-quality source is required.":choice+"p selected. This resolution must exist in the video source.";
 }
-
-document.getElementById("video").addEventListener("timeupdate",()=>{
- if(document.getElementById("video").currentTime>0)saveProgress();
-});
-document.getElementById("video").addEventListener("pause",saveProgress);
-document.getElementById("video").addEventListener("ended",()=>{
- history=history.filter(x=>x.title!==currentTitle);
- localStorage.setItem("ottHistory",JSON.stringify(history));
- renderHistory();
-});
-
-renderCatalogue();
-renderHistory();
+playerVideo.addEventListener("timeupdate",()=>{if(playerVideo.currentTime>0)saveProgress();});
+playerVideo.addEventListener("pause",saveProgress);
+playerVideo.addEventListener("ended",()=>{history=history.filter(x=>x.title!==currentTitle);localStorage.setItem("ottHistory",JSON.stringify(history));renderHistory();});
+renderCatalogue();renderHistory();
 </script>
 </body>
 </html>
