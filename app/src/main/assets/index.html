@@ -25,6 +25,13 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
 .poster{height:178px;border-radius:7px;background:linear-gradient(145deg,#594326,#171717 75%);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:900;font-size:16px;color:var(--gold);position:relative;overflow:hidden;border:1px solid #ffffff12}
 .poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 70%)}
 .poster span{z-index:1}.card p{font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .poster img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ }
 .card-actions{display:flex;justify-content:space-between;align-items:center;gap:5px}
 .mini-btn{background:none;color:var(--gold);border:0;padding-top:7px;font-size:12px}
 .progress{height:3px;background:#444;margin-top:7px;border-radius:5px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold)}
@@ -120,13 +127,65 @@ const catalogue=[
  {id:7,title:"Latest Episode 1",category:"episodes",type:"Series",year:"2026",rating:"—",description:"Episode details will appear when series metadata is connected.",seasons:1},
  {id:8,title:"Latest Episode 2",category:"episodes",type:"Series",year:"2026",rating:"—",description:"Episode details will appear when series metadata is connected.",seasons:1}
 ];
+ async function loadTVmazeShows(){
+ try{
+  const response=await fetch("https://api.tvmaze.com/shows?page=0");
+
+  if(!response.ok) throw new Error("TVmaze API error");
+
+  const shows=await response.json();
+
+  const tvShows=shows
+   .filter(show=>show.name)
+   .map(show=>({
+    id:1000000+show.id,
+    tvmazeId:show.id,
+    title:show.name,
+    category:"series",
+    type:"Series",
+    year:show.premiered?show.premiered.slice(0,4):"—",
+    rating:show.rating?.average||"—",
+    description:(show.summary||"Description not available.")
+      .replace(/<[^>]*>/g,""),
+    image:show.image?.original||show.image?.medium||"",
+    seasons:0
+   }));
+
+  catalogue.splice(
+   0,
+   catalogue.length,
+   ...catalogue.filter(item=>item.type==="Movie"),
+   ...tvShows
+  );
+
+  renderCatalogue();
+  renderList();
+
+ }catch(error){
+  console.error("TVmaze error:",error);
+ }
+ }
 let savedList=JSON.parse(localStorage.getItem("ottMyList")||"[]");
 let history=JSON.parse(localStorage.getItem("ottHistory")||"[]");
 let currentTitle="",currentUrl="",resumeAt=0,currentDetail=null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function makeCard(item){
  const saved=savedList.includes(item.title);
- return `<div class="card"><div class="poster" onclick="openDetails(${item.id})"><span>${esc(item.title)}</span></div><p>${esc(item.title)}</p><div class="card-actions"><button class="mini-btn" onclick="toggleList(${item.id})">${saved?'♥ Saved':'+ My List'}</button><button class="mini-btn" onclick="openDetails(${item.id})">Details</button></div></div>`;
+ const poster=item.image
+ ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.style.display='none'">`
+ : "";
+
+ return `<div class="card">
+ <div class="poster" onclick="openDetails(${item.id})">
+ ${poster}
+ <span>${esc(item.title)}</span>
+ </div>
+ <p>${esc(item.title)}</p>
+ <div class="card-actions">
+ <button class="mini-btn" onclick="toggleList(${item.id})">${saved?'♥ Saved':'+ My List'}</button>
+ <button class="mini-btn" onclick="openDetails(${item.id})">Details</button>
+ </div>
+ </div>`;
 }
 function renderCatalogue(){
  ["trending","popular","series","episodes"].forEach(cat=>{
@@ -161,22 +220,60 @@ function renderList(){
  document.getElementById("myListCards").innerHTML=items.map(makeCard).join("");
  document.getElementById("listEmpty").style.display=items.length?"none":"block";
 }
-function openDetails(id){
- const item=catalogue.find(x=>x.id===id);if(!item)return;currentDetail=item;
+async function openDetails(id){
+ const item=catalogue.find(x=>x.id===id);
+ if(!item)return;
+ currentDetail=item;
+
  document.getElementById("detailTitle").textContent=item.title;
  document.getElementById("detailCategory").textContent=item.type.toUpperCase();
- document.getElementById("detailMeta").textContent=`${item.year}  •  ${item.type}  •  Rating ${item.rating}`;
+ document.getElementById("detailMeta").textContent=`${item.year} • ${item.type} • Rating ${item.rating}`;
  document.getElementById("detailDescription").textContent=item.description;
+
  document.getElementById("detailPlay").onclick=()=>playVideo(item.title,"");
  document.getElementById("detailSave").onclick=()=>toggleList(item.id);
  updateDetailSave();
+
  const seasonArea=document.getElementById("seasonArea");
- seasonArea.style.display=item.seasons?"block":"none";
- if(item.seasons){
-  document.getElementById("seasonSelect").innerHTML=Array.from({length:item.seasons},(_,i)=>`<option value="${i+1}">Season ${i+1}</option>`).join("");
+ const seasonSelect=document.getElementById("seasonSelect");
+
+ if(item.tvmazeId){
+  seasonArea.style.display="block";
+  seasonSelect.innerHTML="<option>Loading seasons...</option>";
+
+  try{
+   const response=await fetch(`https://api.tvmaze.com/shows/${item.tvmazeId}/seasons`);
+   if(!response.ok)throw new Error("Season data unavailable");
+
+   const seasons=await response.json();
+
+   if(currentDetail!==item)return;
+
+   seasonSelect.innerHTML=seasons.length
+    ?seasons.map(s=>`<option value="${s.number}">Season ${s.number}</option>`).join("")
+    :"<option value='1'>No seasons available</option>";
+
+   renderEpisodes();
+
+  }catch(error){
+   seasonSelect.innerHTML="<option>Seasons unavailable</option>";
+   document.getElementById("episodeList").textContent="Season information could not be loaded.";
+  }
+
+ }else if(item.seasons){
+  seasonArea.style.display="block";
+  seasonSelect.innerHTML=Array.from(
+   {length:item.seasons},
+   (_,i)=>`<option value="${i+1}">Season ${i+1}</option>`
+  ).join("");
   renderEpisodes();
+ }else{
+  seasonArea.style.display="none";
  }
- document.getElementById("relatedCards").innerHTML=catalogue.filter(x=>x.id!==id).slice(0,5).map(makeCard).join("");
+
+ document.getElementById("relatedCards").innerHTML=
+  catalogue.filter(x=>x.id!==id).slice(0,5).map(makeCard).join("");
+
  document.getElementById("detailsPage").classList.add("show");
 }
 function updateDetailSave(){
@@ -244,7 +341,9 @@ function changeQuality(){
 playerVideo.addEventListener("timeupdate",()=>{if(playerVideo.currentTime>0)saveProgress();});
 playerVideo.addEventListener("pause",saveProgress);
 playerVideo.addEventListener("ended",()=>{history=history.filter(x=>x.title!==currentTitle);localStorage.setItem("ottHistory",JSON.stringify(history));renderHistory();});
-renderCatalogue();renderHistory();
+renderCatalogue();
+renderHistory();
+loadTVmazeShows();
 </script>
 </body>
 </html>
