@@ -202,11 +202,68 @@ function goSearch(button){
  showPage("searchPage",button||document.querySelectorAll(".nav")[1]);
  document.getElementById("searchInput").focus();
 }
-function searchItems(){
- const q=document.getElementById("searchInput").value.toLowerCase();
- const results=catalogue.filter(x=>x.title.toLowerCase().includes(q));
- document.getElementById("searchResults").innerHTML=results.map(makeCard).join("");
- document.getElementById("searchEmpty").style.display=results.length?"none":"block";
+async function searchItems(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const searchResults=document.getElementById("searchResults");
+ const searchEmpty=document.getElementById("searchEmpty");
+
+ if(!q){
+  const results=catalogue;
+  searchResults.innerHTML=results.map(makeCard).join("");
+  searchEmpty.style.display=results.length?"none":"block";
+  return;
+ }
+
+ const localResults=catalogue.filter(
+  x=>x.title.toLowerCase().includes(q)
+ );
+
+ searchResults.innerHTML='<div class="empty">Searching...</div>';
+
+ try{
+  const response=await fetch(
+   `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`
+  );
+
+  if(!response.ok)throw new Error("Search unavailable");
+
+  const data=await response.json();
+
+  const tvResults=data.map(result=>{
+   const show=result.show;
+
+   return {
+    id:1000000+show.id,
+    tvmazeId:show.id,
+    title:show.name,
+    category:"series",
+    type:"Series",
+    year:show.premiered?show.premiered.slice(0,4):"—",
+    rating:show.rating?.average||"—",
+    description:(show.summary||"Description not available.").replace(/<[^>]*>/g,""),
+    image:show.image?.original||show.image?.medium||"",
+    seasons:0
+   };
+  });
+
+  tvResults.forEach(item=>{
+   if(!catalogue.some(x=>x.id===item.id)){
+    catalogue.push(item);
+   }
+  });
+
+  const combined=[
+   ...localResults,
+   ...tvResults.filter(x=>!localResults.some(y=>y.id===x.id))
+  ];
+
+  searchResults.innerHTML=combined.map(makeCard).join("");
+  searchEmpty.style.display=combined.length?"none":"block";
+
+ }catch(error){
+  searchResults.innerHTML=localResults.map(makeCard).join("");
+  searchEmpty.style.display=localResults.length?"none":"block";
+ }
 }
 function toggleList(id){
  const item=catalogue.find(x=>x.id===id);if(!item)return;
@@ -226,6 +283,12 @@ async function openDetails(id){
  currentDetail=item;
 
  document.getElementById("detailTitle").textContent=item.title;
+ const detailsArt=document.getElementById("detailsArt");
+detailsArt.style.backgroundImage=item.image
+ ? `linear-gradient(0deg,#080808 0%,#08080855 70%),url("${item.image}")`
+ : "";
+detailsArt.style.backgroundSize="cover";
+detailsArt.style.backgroundPosition="center";
  document.getElementById("detailCategory").textContent=item.type.toUpperCase();
  document.getElementById("detailMeta").textContent=`${item.year} • ${item.type} • Rating ${item.rating}`;
  document.getElementById("detailDescription").textContent=item.description;
