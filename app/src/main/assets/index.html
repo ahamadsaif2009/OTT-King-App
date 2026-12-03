@@ -85,10 +85,46 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
 
 <section id="searchPage" class="page"><h2>Search</h2><input id="searchInput" class="searchbox" placeholder="Search movies or series..." oninput="searchItems()"><div class="grid-cards" id="searchResults"></div><div id="searchEmpty" class="empty">Search for your favourite content.</div></section>
 <section id="listPage" class="page"><h2>My List</h2><div class="grid-cards" id="myListCards"></div><div id="listEmpty" class="empty">Your saved titles will appear here.</div></section>
-<section id="profilePage" class="page"><h2>My Profile</h2><div class="profile-box"><h2>👑 OTT KING</h2><p>Welcome to your entertainment kingdom.</p><p style="margin-top:12px;color:#aaa">Version 1.1</p><p style="color:#aaa">Free entertainment experience.</p></div></section>
+<section id="profilePage" class="page">
+ <h2>My Profile</h2>
+
+ <div class="profile-box">
+  <h2>👑 OTT KING</h2>
+  <p>Welcome to your entertainment kingdom.</p>
+  <p style="margin-top:12px;color:#aaa">Version 1.1</p>
+  <p style="color:#aaa">Free entertainment experience.</p>
+ </div>
+
+ <div class="profile-box">
+  <h3>🔔 Notifications</h3>
+  <label>
+   <input type="checkbox" id="notificationToggle" checked>
+   Notifications ON/OFF
+  </label>
+ </div>
+
+ <div class="profile-box">
+  <h3>🎨 Theme Settings</h3>
+  <label>
+   <input type="radio" name="appTheme" value="dark" checked>
+   Dark Mode
+  </label>
+  <br>
+  <label>
+   <input type="radio" name="appTheme" value="light">
+   Light Mode
+  </label>
+ </div>
+
+ <div class="profile-box">
+  <h3>⬇️ Downloads Settings</h3>
+  <p>Download settings yahan add honge.</p>
+ </div>
+
  <p style="margin-top:12px;color:#aaa">
- TVmaze data: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA)
+  TVmaze data: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA)
  </p>
+</section>
 
 <nav class="bottom">
 <button class="nav active" onclick="showPage('homePage',this)"><b>⌂</b>Home</button>
