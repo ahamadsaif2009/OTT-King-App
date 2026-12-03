@@ -61,6 +61,61 @@ header{height:60px;padding:0 17px;display:flex;align-items:center;justify-conten
 .note{color:#aaa;font-size:12px;text-align:center;padding:0 18px 15px}
 .video-loading{display:none;color:white;text-align:center;padding:12px;font-size:14px}
 @media(min-width:700px){.hero{height:480px;padding-left:5vw}.card{flex-basis:155px}.poster{height:215px}.grid-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.details-art{height:400px;padding-left:5vw}.description{max-width:760px}}
+/* LIGHT THEME */
+body.light-theme{
+ --bg:#f4f4f4;
+ --panel:#ffffff;
+ --muted:#555555;
+ background:var(--bg);
+ color:#171717;
+}
+
+body.light-theme header{
+ background:#ffffff;
+ color:#171717;
+ border-bottom:1px solid #ddd;
+}
+
+body.light-theme .logo span{
+ color:#171717;
+}
+
+body.light-theme .bottom{
+ background:#ffffff;
+ border-top:1px solid #ddd;
+}
+
+body.light-theme .nav{
+ color:#666;
+}
+
+body.light-theme .nav.active{
+ color:var(--gold);
+}
+
+body.light-theme .profile-box{
+ background:#ffffff;
+ color:#171717;
+ border:1px solid #ddd;
+}
+
+body.light-theme .profile-box p{
+ color:#555 !important;
+}
+
+body.light-theme .searchbox{
+ background:#ffffff;
+ color:#171717;
+ border-color:#ccc;
+}
+
+body.light-theme .card p{
+ color:#171717;
+}
+
+body.light-theme .page{
+ color:#171717;
+}
 </style>
 </head>
 <body>
@@ -443,7 +498,39 @@ function changeQuality(){
 playerVideo.addEventListener("timeupdate",()=>{if(playerVideo.currentTime>0)saveProgress();});
 playerVideo.addEventListener("pause",saveProgress);
 playerVideo.addEventListener("ended",()=>{history=history.filter(x=>x.title!==currentTitle);localStorage.setItem("ottHistory",JSON.stringify(history));renderHistory();});
-renderCatalogue();
+// THEME SETTINGS
+function applyTheme(theme){
+ document.body.classList.toggle("light-theme",theme==="light");
+
+ document.querySelectorAll('input[name="appTheme"]').forEach(input=>{
+  input.checked=input.value===theme;
+ });
+
+ localStorage.setItem("ottTheme",theme);
+}
+
+document.querySelectorAll('input[name="appTheme"]').forEach(input=>{
+ input.addEventListener("change",()=>{
+  if(input.checked){
+   applyTheme(input.value);
+  }
+ });
+});
+
+applyTheme(localStorage.getItem("ottTheme")||"dark");
+ // NOTIFICATION SETTINGS
+const notificationToggle=document.getElementById("notificationToggle");
+
+notificationToggle.checked=
+ localStorage.getItem("ottNotifications")!=="off";
+
+notificationToggle.addEventListener("change",()=>{
+ localStorage.setItem(
+  "ottNotifications",
+  notificationToggle.checked?"on":"off"
+ );
+});
+ renderCatalogue();
 renderHistory();
 loadTVmazeShows();
 </script>
