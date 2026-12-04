@@ -332,9 +332,25 @@ function renderCatalogue(){
 }
 function showPage(id,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+
+ const page=document.getElementById(id);
+ if(page) page.classList.add("active");
+
  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- if(button)button.classList.add("active");
+ if(button) button.classList.add("active");
+
+ localStorage.setItem("ottCurrentPage",id);
+ }
+ // ANDROID BACK NAVIGATION
+function handleAndroidBack(){
+ const activePage=document.querySelector(".page.active");
+
+ if(activePage && activePage.id!=="homePage"){
+  showPage("homePage",document.querySelector('.nav[onclick*="homePage"]'));
+  return true;
+ }
+
+ return false;
 }
 function goSearch(button){
  showPage("searchPage",button||document.querySelectorAll(".nav")[1]);
