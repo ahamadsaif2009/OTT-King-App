@@ -43,7 +43,8 @@ class MainActivity : AppCompatActivity() {
     private var fabGithub: View? = null
     private var fabBack: View? = null
     private var fabForward: View? = null
-    
+    private var isPlayerLocked = false
+    private var playerLockOverlay: FrameLayout? = null
     private var isVideoFullscreen = false
     private var previousScreenBrightness = -1f
     private var gestureStartX = 0f
