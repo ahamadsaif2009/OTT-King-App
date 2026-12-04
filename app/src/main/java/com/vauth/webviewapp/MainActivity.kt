@@ -600,15 +600,18 @@ val lockMenuButton = android.widget.TextView(this).apply {
     setPadding(24, 8, 24, 8)
     setBackgroundColor(0x99000000.toInt())
 
-    setOnClickListener {
     if (isPlayerLocked) {
-        isPlayerLocked = false
-        text = "⋮"
-    } else {
+    isPlayerLocked = false
+    text = "⋮"
+    playerLockOverlay?.isClickable = false
+    playerLockOverlay?.isFocusable = false
+    }
         val popup = android.widget.PopupMenu(this@MainActivity, this)
         popup.menu.add("Lock").setOnMenuItemClickListener {
             isPlayerLocked = true
-            text = "Unlock"
+text = "Unlock"
+playerLockOverlay?.isClickable = true
+playerLockOverlay?.isFocusable = true
             true
         }
         popup.show()
