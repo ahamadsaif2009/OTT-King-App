@@ -616,10 +616,14 @@ val buttonParams = FrameLayout.LayoutParams(
 )
 
 playerLockOverlay?.addView(lockMenuButton, buttonParams)
+lockMenuButton.bringToFront()
+lockMenuButton.isClickable = true
+lockMenuButton.isFocusable = true
 container?.addView(
     playerLockOverlay,
     FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
 )
+playerLockOverlay?.bringToFront()
         webView?.visibility = View.GONE
 
     } catch (e: Exception) {
@@ -643,7 +647,12 @@ window.attributes = brightnessParams
 previousScreenBrightness = -1f
 
         customViewCallback?.onCustomViewHidden()
-
+// RESET PLAYER LOCK
+isPlayerLocked = false
+playerLockOverlay?.let {
+    container?.removeView(it)
+}
+playerLockOverlay = null
         customView = null
         isVideoFullscreen = false
         customViewCallback = null
@@ -690,7 +699,7 @@ previousScreenBrightness = -1f
         }
     }
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
-    if (isVideoFullscreen) {
+    if (isVideoFullscreen && !isPlayerLocked) {
         when (event.action) {
             android.view.MotionEvent.ACTION_DOWN -> {
                 gestureStartX = event.x
