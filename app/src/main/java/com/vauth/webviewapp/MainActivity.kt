@@ -260,11 +260,17 @@ webView?.loadUrl("file:///android_asset/index.html")
     return
                     }
                     try {
-                        if (webView?.canGoBack() == true) {
-                            webView?.goBack()
-                        } else {
-                            isEnabled = false
-                            onBackPressedDispatcher.onBackPressed()
+                        webView?.evaluateJavascript("handleAndroidBack();") { result ->
+    if (result == "true") {
+        return@evaluateJavascript
+    }
+
+    if (webView?.canGoBack() == true) {
+        webView?.goBack()
+    } else {
+        isEnabled = false
+        onBackPressedDispatcher.onBackPressed()
+    }
                         }
                     } catch (e: Exception) {
                         Log.e(TAG, "Error handling back press", e)
