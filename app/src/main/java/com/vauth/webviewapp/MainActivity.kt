@@ -256,6 +256,9 @@ webView?.loadUrl("file:///android_asset/index.html")
         try {
             onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
+                    if (isPlayerLocked) {
+    return
+                    }
                     try {
                         if (webView?.canGoBack() == true) {
                             webView?.goBack()
@@ -576,7 +579,47 @@ override fun onShowCustomView(
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
         )
+// PLAYER LOCK MENU
+playerLockOverlay = FrameLayout(this).apply {
+    isClickable = true
+    isFocusable = true
+    setBackgroundColor(android.graphics.Color.TRANSPARENT)
+}
 
+val lockMenuButton = android.widget.TextView(this).apply {
+    text = "⋮"
+    textSize = 30f
+    setTextColor(android.graphics.Color.WHITE)
+    gravity = android.view.Gravity.CENTER
+    setPadding(24, 8, 24, 8)
+    setBackgroundColor(0x99000000.toInt())
+
+    setOnClickListener {
+    if (isPlayerLocked) {
+        isPlayerLocked = false
+        text = "⋮"
+    } else {
+        val popup = android.widget.PopupMenu(this@MainActivity, this)
+        popup.menu.add("Lock").setOnMenuItemClickListener {
+            isPlayerLocked = true
+            text = "Unlock"
+            true
+        }
+        popup.show()
+    }
+    }
+
+val buttonParams = FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    FrameLayout.LayoutParams.WRAP_CONTENT,
+    android.view.Gravity.BOTTOM or android.view.Gravity.END
+)
+
+playerLockOverlay?.addView(lockMenuButton, buttonParams)
+container?.addView(
+    playerLockOverlay,
+    FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+)
         webView?.visibility = View.GONE
 
     } catch (e: Exception) {
