@@ -250,7 +250,43 @@ body.light-theme .page{
  <div id="videoLoading" class="video-loading">Loading...</div>
  <div id="videoError" style="display:none;text-align:center;color:white;padding:12px"><p>Video load nahi hua.</p><button onclick="retryVideo()">Retry</button></div>
  <div class="seek-controls"><button onclick="seekVideo(-10)">⏪ 10s</button><button onclick="seekVideo(10)">10s ⏩</button></div>
+
  <div class="player-controls"><label>Quality</label><select id="quality" onchange="changeQuality()"><option value="auto">Auto</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option></select></div>
+ <div class="player-controls">
+ <label>Audio Language</label>
+ <select id="audioLanguage" onchange="changeAudioLanguage()">
+  <option value="">Auto / Default</option>
+ </select>
+</div>
+
+<div class="player-controls">
+ <label>Subtitles</label>
+ <select id="subtitleLanguage" onchange="changeSubtitle()">
+  <option value="-1">Off</option>
+ </select>
+</div>
+ 
+<!-- VOLUME & BRIGHTNESS CONTROLS -->
+<div class="player-controls" style="display:flex;justify-content:space-around;gap:30px;padding:15px">
+
+ <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+  <label for="playerVolume">Volume</label>
+  <input id="playerVolume" type="range" min="0" max="100" value="100"
+   style="writing-mode:vertical-lr;direction:rtl;height:110px"
+   oninput="setPlayerVolume(this.value)">
+  <span id="volumeValue">100%</span>
+ </div>
+
+ <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+  <label for="playerBrightness">Brightness</label>
+  <input id="playerBrightness" type="range" min="10" max="100" value="100"
+   style="writing-mode:vertical-lr;direction:rtl;height:110px"
+   oninput="setPlayerBrightness(this.value)">
+  <span id="brightnessValue">100%</span>
+ </div>
+
+</div>
+ 
  <div class="note" id="qualityNote">Quality selection requires a compatible video source.</div>
 </div>
 
@@ -342,7 +378,35 @@ function showPage(id,button){
  localStorage.setItem("ottCurrentPage",id);
  }
  // ANDROID BACK NAVIGATION
+
 function handleAndroidBack(){
+
+ const active=document.activeElement;
+
+ // CLOSE KEYBOARD FIRST
+ if(active && (
+  active.tagName==="INPUT" ||
+  active.tagName==="TEXTAREA"
+ )){
+  active.blur();
+  return true;
+ }
+
+ // CLOSE DETAILS FIRST
+ const details=document.getElementById("detailsPage");
+ if(details && details.classList.contains("show")){
+  closeDetails();
+  return true;
+ }
+
+ // CLOSE PLAYER
+ const player=document.getElementById("player");
+ if(player && player.classList.contains("show")){
+  closePlayer();
+  return true;
+ }
+
+ // GO TO HOME
  const activePage=document.querySelector(".page.active");
 
  if(activePage && activePage.id!=="homePage"){
@@ -352,6 +416,7 @@ function handleAndroidBack(){
 
  return false;
 }
+ 
 function goSearch(button){
  showPage("searchPage",button||document.querySelectorAll(".nav")[1]);
  document.getElementById("searchInput").focus();
@@ -545,12 +610,81 @@ function toggleFullscreen(){
  if(!document.fullscreenElement)p.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();
 }
 let lastTapTime=0;const playerVideo=document.getElementById("video");
-playerVideo.addEventListener("touchend",function(event){
+playerVideo.addEventListener("loadedmetadata",updatePlayerTracks);
+ playerVideo.addEventListener("touchend",function(event){
  const now=Date.now(),rect=playerVideo.getBoundingClientRect(),touch=event.changedTouches[0];
  const x=touch.clientX-rect.left,y=touch.clientY-rect.top;
  const center=x>rect.width*.25&&x<rect.width*.75&&y>rect.height*.25&&y<rect.height*.75;
  if(center&&now-lastTapTime<350){if(playerVideo.paused)playerVideo.play().catch(()=>{});else playerVideo.pause();lastTapTime=0;}else lastTapTime=now;
 });
+ // AUDIO LANGUAGE SETTINGS
+function changeAudioLanguage(){
+ const video=document.getElementById("video");
+ const select=document.getElementById("audioLanguage");
+ const tracks=video.audioTracks;
+
+ if(!tracks)return;
+
+ const selected=Number(select.value);
+
+ for(let i=0;i<tracks.length;i++){
+  tracks[i].enabled=selected===-1
+   ?i===0
+   :i===selected;
+ }
+}
+
+// SUBTITLE SETTINGS
+function changeSubtitle(){
+ const video=document.getElementById("video");
+ const select=document.getElementById("subtitleLanguage");
+ const tracks=video.textTracks;
+
+ if(!tracks)return;
+
+ for(let i=0;i<tracks.length;i++){
+  tracks[i].mode=(i===Number(select.value))
+   ?"showing":"disabled";
+ }
+}
+
+// LOAD AVAILABLE VIDEO TRACKS
+function updatePlayerTracks(){
+ const video=document.getElementById("video");
+ const audioSelect=document.getElementById("audioLanguage");
+ const subtitleSelect=document.getElementById("subtitleLanguage");
+
+ audioSelect.innerHTML='<option value="-1">Auto / Default</option>';
+ subtitleSelect.innerHTML='<option value="-1">Off</option>';
+
+ const audioTracks=video.audioTracks;
+
+ if(audioTracks && audioTracks.length){
+  for(let i=0;i<audioTracks.length;i++){
+   const track=audioTracks[i];
+   const option=document.createElement("option");
+   option.value=i;
+   option.textContent=track.label||track.language||("Audio "+(i+1));
+   audioSelect.appendChild(option);
+  }
+ }
+
+ const textTracks=video.textTracks;
+
+ if(textTracks){
+  for(let i=0;i<textTracks.length;i++){
+   const track=textTracks[i];
+
+   if(track.kind==="subtitles" || track.kind==="captions"){
+    const option=document.createElement("option");
+    option.value=i;
+    option.textContent=track.label||track.language||("Subtitle "+(i+1));
+    subtitleSelect.appendChild(option);
+    track.mode="disabled";
+   }
+  }
+ }
+}
 function changeQuality(){
  const choice=document.getElementById("quality").value;
  document.getElementById("qualityNote").textContent=choice==="auto"?"Auto quality selected. A compatible multi-quality source is required.":choice+"p selected. This resolution must exist in the video source.";
