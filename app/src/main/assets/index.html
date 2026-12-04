@@ -685,7 +685,22 @@ function updatePlayerTracks(){
   }
  }
 }
-function changeQuality(){
+// VOLUME CONTROL
+function setPlayerVolume(value){
+ const video=document.getElementById("video");
+ video.volume=Number(value)/100;
+ document.getElementById("volumeValue").textContent=value+"%";
+}
+
+// BRIGHTNESS CONTROL
+function setPlayerBrightness(value){
+ document.getElementById("brightnessValue").textContent=value+"%";
+
+ if(window.Android && Android.setPlayerBrightness){
+  Android.setPlayerBrightness(Number(value));
+ }
+}
+ function changeQuality(){
  const choice=document.getElementById("quality").value;
  document.getElementById("qualityNote").textContent=choice==="auto"?"Auto quality selected. A compatible multi-quality source is required.":choice+"p selected. This resolution must exist in the video source.";
 }
