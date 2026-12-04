@@ -252,37 +252,38 @@ webView?.loadUrl("file:///android_asset/index.html")
 
     
 
-    private fun setupBackPressHandler() {
-        try {
-            onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    if (isPlayerLocked) {
-    return
-                    }
-                    try {
-                        webView?.evaluateJavascript("handleAndroidBack();") { result ->
-    if (result == "true") {
-        return@evaluateJavascript
-    }
-
-    if (webView?.canGoBack() == true) {
-        webView?.goBack()
-    } else {
-        isEnabled = false
-        onBackPressedDispatcher.onBackPressed()
-    }
-                        }
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Error handling back press", e)
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
-                    }
+    
+private fun setupBackPressHandler() {
+    try {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (isPlayerLocked) {
+                    return
                 }
-            })
-        } catch (e: Exception) {
-            Log.e(TAG, "Error setting up back press handler", e)
-        }
+
+                try {
+                    webView?.evaluateJavascript("handleAndroidBack();") { result ->
+                        if (result != "true") {
+                            android.app.AlertDialog.Builder(this@MainActivity)
+                                .setTitle("Exit OTT King?")
+                                .setMessage("Are you sure you want to exit?")
+                                .setNegativeButton("Cancel", null)
+                                .setPositiveButton("Exit") { _, _ ->
+                                    finish()
+                                }
+                                .show()
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error handling back press", e)
+                }
+            }
+        })
+    } catch (e: Exception) {
+        Log.e(TAG, "Error setting up back press handler", e)
     }
+}
+
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun setupWebView() {
