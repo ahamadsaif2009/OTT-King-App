@@ -150,14 +150,18 @@ body.light-theme .page{
   <p style="color:#aaa">Free entertainment experience.</p>
  </div>
 
- <div class="profile-box">
-  <h3>🔔 Notifications</h3>
-  <label>
-   <input type="checkbox" id="notificationToggle" checked>
-   Notifications ON/OFF
-  </label>
- </div>
-
+<div class="profile-box">
+ <h3>🔔 Notifications</h3>
+ <label>
+  <input type="radio" name="appNotifications" value="on" checked>
+  ON
+ </label>
+ <br>
+ <label>
+  <input type="radio" name="appNotifications" value="off">
+  OFF
+ </label>
+</div>
  <div class="profile-box">
   <h3>🎨 Theme Settings</h3>
   <label>
@@ -172,8 +176,48 @@ body.light-theme .page{
  </div>
 
  <div class="profile-box">
-  <h3>⬇️ Downloads Settings</h3>
-  <p>Download settings yahan add honge.</p>
+ <h3>⬇️ Downloads Settings</h3>
+
+ <h4>Download Quality</h4>
+ <label>
+  <input type="radio" name="downloadQuality" value="auto" checked>
+  Auto
+ </label>
+ <br>
+ <label>
+  <input type="radio" name="downloadQuality" value="480p">
+  480p
+ </label>
+ <br>
+ <label>
+  <input type="radio" name="downloadQuality" value="720p">
+  720p
+ </label>
+ <br>
+ <label>
+  <input type="radio" name="downloadQuality" value="1080p">
+  1080p
+ </label>
+  <br>
+<h4>Download Network</h4>
+<label>
+ <input type="radio" name="downloadNetwork" value="wifi" checked>
+ Wi-Fi Only
+</label>
+<br>
+<label>
+ <input type="radio" name="downloadNetwork" value="both">
+ Mobile Data + Wi-Fi
+</label>
+  <br>
+<h4>Download Location</h4>
+<label>
+ <input type="radio" name="downloadLocation" value="app" checked>
+ OTT KING App Storage
+</label>
+<p style="color:#aaa;font-size:13px">
+ Downloaded videos will be saved inside OTT KING.
+</p>
  </div>
 
  <p style="margin-top:12px;color:#aaa">
@@ -518,18 +562,42 @@ document.querySelectorAll('input[name="appTheme"]').forEach(input=>{
 });
 
 applyTheme(localStorage.getItem("ottTheme")||"dark");
- // NOTIFICATION SETTINGS
-const notificationToggle=document.getElementById("notificationToggle");
+// NOTIFICATION SETTINGS
+function applyNotificationSetting(setting){
+ document.querySelectorAll('input[name="appNotifications"]').forEach(input=>{
+  input.checked=input.value===setting;
+ });
 
-notificationToggle.checked=
- localStorage.getItem("ottNotifications")!=="off";
+ localStorage.setItem("ottNotifications",setting);
+}
 
-notificationToggle.addEventListener("change",()=>{
- localStorage.setItem(
-  "ottNotifications",
-  notificationToggle.checked?"on":"off"
- );
+document.querySelectorAll('input[name="appNotifications"]').forEach(input=>{
+ input.addEventListener("change",()=>{
+  if(input.checked){
+   applyNotificationSetting(input.value);
+  }
+ });
 });
+
+applyNotificationSetting(localStorage.getItem("ottNotifications")||"on");
+ // DOWNLOAD SETTINGS
+function saveDownloadSetting(name, defaultValue){
+ const saved=localStorage.getItem(name)||defaultValue;
+
+ document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{
+  input.checked=input.value===saved;
+
+  input.addEventListener("change",()=>{
+   if(input.checked){
+    localStorage.setItem(name,input.value);
+   }
+  });
+ });
+}
+
+saveDownloadSetting("downloadQuality","auto");
+saveDownloadSetting("downloadNetwork","wifi");
+saveDownloadSetting("downloadLocation","app");
  renderCatalogue();
 renderHistory();
 loadTVmazeShows();
