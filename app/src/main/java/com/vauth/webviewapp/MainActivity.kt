@@ -341,6 +341,20 @@ private fun setupBackPressHandler() {
                 setAcceptCookie(true)
                 setAcceptThirdPartyCookies(webView, true)
             }
+            
+// ANDROID BRIGHTNESS BRIDGE
+webView?.addJavascriptInterface(object {
+    @android.webkit.JavascriptInterface
+    fun setPlayerBrightness(value: Int) {
+        runOnUiThread {
+            val params = window.attributes
+            params.screenBrightness =
+                (value.coerceIn(10, 100) / 100f)
+            window.attributes = params
+        }
+    }
+}, "Android")
+
         } catch (e: Exception) {
             Log.e(TAG, "Error configuring WebView settings", e)
         }
