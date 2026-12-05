@@ -650,7 +650,10 @@ lockMenuButton.isFocusable = true
 
 container?.addView(
     playerLockOverlay,
-    FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+    FrameLayout.LayoutParams(
+    FrameLayout.LayoutParams.MATCH_PARENT,
+    FrameLayout.LayoutParams.MATCH_PARENT
+)
 )
 playerLockOverlay?.bringToFront()
 
