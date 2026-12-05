@@ -602,8 +602,8 @@ override fun onShowCustomView(
         )
 // PLAYER LOCK MENU
 playerLockOverlay = FrameLayout(this).apply {
-    isClickable = true
-    isFocusable = true
+    isClickable = false
+    isFocusable = false
     setBackgroundColor(android.graphics.Color.TRANSPARENT)
 }
 
@@ -615,23 +615,27 @@ val lockMenuButton = android.widget.TextView(this).apply {
     setPadding(24, 8, 24, 8)
     setBackgroundColor(0x99000000.toInt())
 
-    if (isPlayerLocked) {
-    isPlayerLocked = false
-    text = "⋮"
-    playerLockOverlay?.isClickable = false
-    playerLockOverlay?.isFocusable = false
-    }
-        val popup = android.widget.PopupMenu(this@MainActivity, this)
-        popup.menu.add("Lock").setOnMenuItemClickListener {
-            isPlayerLocked = true
-text = "Unlock"
-playerLockOverlay?.isClickable = true
-playerLockOverlay?.isFocusable = true
-            true
+    setOnClickListener {
+        if (isPlayerLocked) {
+            isPlayerLocked = false
+            text = "⋮"
+            playerLockOverlay?.isClickable = false
+            playerLockOverlay?.isFocusable = false
+        } else {
+            val popup = android.widget.PopupMenu(this@MainActivity, this)
+
+            popup.menu.add("Lock").setOnMenuItemClickListener {
+                isPlayerLocked = true
+                text = "Unlock"
+                playerLockOverlay?.isClickable = true
+                playerLockOverlay?.isFocusable = true
+                true
+            }
+
+            popup.show()
         }
-        popup.show()
     }
-    }
+}
 
 val buttonParams = FrameLayout.LayoutParams(
     FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -643,11 +647,13 @@ playerLockOverlay?.addView(lockMenuButton, buttonParams)
 lockMenuButton.bringToFront()
 lockMenuButton.isClickable = true
 lockMenuButton.isFocusable = true
+
 container?.addView(
     playerLockOverlay,
     FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
 )
 playerLockOverlay?.bringToFront()
+
         webView?.visibility = View.GONE
 
     } catch (e: Exception) {
