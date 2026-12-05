@@ -601,13 +601,13 @@ override fun onShowCustomView(
             )
         )
 // PLAYER LOCK MENU
-playerLockOverlay = FrameLayout(this).apply {
+playerLockOverlay = FrameLayout(this@MainActivity).apply {
     isClickable = false
     isFocusable = false
     setBackgroundColor(android.graphics.Color.TRANSPARENT)
 }
 
-val lockMenuButton = android.widget.TextView(this).apply {
+val lockMenuButton = android.widget.TextView(this@MainActivity).apply {
     text = "⋮"
     textSize = 30f
     setTextColor(android.graphics.Color.WHITE)
