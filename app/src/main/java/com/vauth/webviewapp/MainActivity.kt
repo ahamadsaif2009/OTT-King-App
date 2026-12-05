@@ -728,6 +728,34 @@ playerLockOverlay = null
             }
         }
     }
+    private fun showPlayerIndicator(message: String) {
+    val parent = container ?: return
+
+    val indicator = android.widget.TextView(this).apply {
+        text = message
+        textSize = 16f
+        setTextColor(android.graphics.Color.WHITE)
+        setBackgroundColor(0xCC000000.toInt())
+        setPadding(30, 18, 30, 18)
+        gravity = android.view.Gravity.CENTER
+        tag = "playerIndicator"
+    }
+
+    (parent.findViewWithTag<android.view.View>("playerIndicator")?.parent as? android.view.ViewGroup)
+        ?.removeView(parent.findViewWithTag("playerIndicator"))
+
+    val params = FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.WRAP_CONTENT,
+        android.view.Gravity.CENTER
+    )
+
+    parent.addView(indicator, params)
+
+    indicator.postDelayed({
+        parent.removeView(indicator)
+    }, 1000)
+    }
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
     if (isVideoFullscreen && !isPlayerLocked) {
         when (event.action) {
@@ -764,7 +792,7 @@ playerLockOverlay = null
                         attributes.screenBrightness =
                             (currentBrightness + if (deltaY > 0) change else -change)
                                 .coerceIn(0.05f, 1f)
-
+showPlayerIndicator("☀ Brightness")
                         window.attributes = attributes
 
                     } else {
@@ -792,6 +820,7 @@ playerLockOverlay = null
                             newVolume.coerceIn(0, maxVolume),
                             0
                         )
+                        showPlayerIndicator("🔊 Volume")
                     }
                 }
             }
