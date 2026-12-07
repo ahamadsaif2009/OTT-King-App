@@ -138,7 +138,23 @@ body.light-theme .page{
 <section class="section"><h2>✨ Latest Episodes</h2><div class="cards" id="episodes"></div></section>
 </main>
 
+<section id="searchPage" class="page">
+  <h2>Search Movies & Series</h2>
 
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search movies or series..."
+    oninput="searchItems()"
+    style="width:100%;padding:14px;border-radius:10px;margin:12px 0;background:#222;color:white;border:1px solid #555;"
+  >
+
+  <div id="searchResults" class="grid-cards"></div>
+
+  <div id="searchEmpty" class="empty" style="display:none;">
+    No results found.
+  </div>
+</section>
 <section id="listPage" class="page">
  <h2>My List</h2>
 
