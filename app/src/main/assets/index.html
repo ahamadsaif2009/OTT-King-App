@@ -572,6 +572,63 @@ function renderList(){
  document.getElementById("myListCards").innerHTML=items.map(makeCard).join("");
  document.getElementById("listEmpty").style.display=items.length?"none":"block";
 }
+ 
+async function loadMovieDetails(item){
+ const castArea=document.getElementById("movieCastArea");
+ const castBox=document.getElementById("movieCast");
+
+ castArea.style.display="block";
+ castBox.innerHTML='<p>Loading cast...</p>';
+
+ if(!item.imdbId){
+  castBox.innerHTML='<p>Cast information unavailable.</p>';
+  return;
+ }
+
+ try{
+  const response=await fetch(
+   `https://v3-cinemeta.strem.io/meta/movie/${encodeURIComponent(item.imdbId)}.json`
+  );
+
+  if(!response.ok)throw new Error("Details unavailable");
+
+  const data=await response.json();
+  const meta=data.meta;
+
+  if(!meta)throw new Error("Movie details missing");
+
+  item.rating=meta.imdbRating||item.rating;
+  item.year=meta.year||item.year;
+  item.description=meta.description||item.description;
+  item.genre=(meta.genre||[]).join(", ");
+  item.language=meta.country||"Not available";
+  item.cast=meta.cast||[];
+  item.director=meta.director||[];
+  item.writer=meta.writer||[];
+
+  document.getElementById("detailMeta").textContent=
+   `${item.year} • ${item.type} • Rating ${item.rating}`;
+
+  document.getElementById("detailDescription").textContent=
+   item.description;
+
+  castBox.innerHTML=`
+   <p><strong>Cast</strong></p>
+   ${item.cast.length
+    ?item.cast.map(name=>`<div class="episode-info">${esc(name)}</div>`).join("")
+    :"<p>Cast unavailable.</p>"}
+   <p><strong>Director</strong></p>
+   <p>${item.director.map(esc).join(", ")||"Not available"}</p>
+   <p><strong>Writers</strong></p>
+   <p>${item.writer.map(esc).join(", ")||"Not available"}</p>
+  `;
+
+ }catch(error){
+  castBox.innerHTML="<p>Movie details could not be loaded.</p>";
+  console.log("Cinemeta error:",error);
+ }
+}
+ 
 async function openDetails(id){
  const item=catalogue.find(x=>x.id===id);
  if(!item)return;
