@@ -267,6 +267,12 @@ body.light-theme .page{
  </div>
  <div class="details-actions"><button class="primary" id="detailPlay">▶ PLAY</button><button class="secondary" id="detailSave">＋ MY LIST</button></div>
  <p class="description" id="detailDescription"></p>
+ 
+<div class="details-section" id="movieCastArea" style="display:none">
+ <h3>Cast & Crew</h3>
+ <div class="cards" id="movieCast"></div>
+</div>
+ 
  <div class="details-section" id="seasonArea" style="display:none"><h3>Seasons & Episodes</h3><select class="season-select" id="seasonSelect" onchange="renderEpisodes()"><option value="1">Season 1</option></select><div id="episodeList"></div></div>
  <div class="details-section"><h3>More Like This</h3><div class="cards" id="relatedCards"></div></div>
 </section>
