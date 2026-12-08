@@ -596,23 +596,26 @@ async function loadMovieDetails(item){
   const meta=data.meta;
 
   if(!meta)throw new Error("Movie details missing");
-
+  if(currentDetail!==item)return;
   item.rating=meta.imdbRating||item.rating;
   item.year=meta.year||item.year;
   item.description=meta.description||item.description;
   item.genre=(meta.genre||[]).join(", ");
-  item.language=meta.country||"Not available";
+  item.country=meta.country||"Not available";
+  item.language=meta.language||"Not provided by source";
   item.cast=meta.cast||[];
   item.director=meta.director||[];
   item.writer=meta.writer||[];
 
   document.getElementById("detailMeta").textContent=
-   `${item.year} • ${item.type} • Rating ${item.rating}`;
+   `${item.year} • ${item.type} • Rating ${item.rating} • Genre: ${item.genre||"Not available"}`;
 
   document.getElementById("detailDescription").textContent=
    item.description;
 
   castBox.innerHTML=`
+  <p><strong>Language:</strong> ${esc(item.language||"Not provided by source")}</p>
+<p><strong>Country:</strong> ${esc(item.country||"Not available")}</p>
    <p><strong>Cast</strong></p>
    ${item.cast.length
     ?item.cast.map(name=>`<div class="episode-info">${esc(name)}</div>`).join("")
@@ -644,7 +647,11 @@ detailsArt.style.backgroundPosition="center";
  document.getElementById("detailCategory").textContent=item.type.toUpperCase();
  document.getElementById("detailMeta").textContent=`${item.year} • ${item.type} • Rating ${item.rating}`;
  document.getElementById("detailDescription").textContent=item.description;
-
+  if(item.imdbId){
+  loadMovieDetails(item);
+ }else{
+  document.getElementById("movieCastArea").style.display="none";
+ }
  document.getElementById("detailPlay").onclick=()=>playVideo(item.title,"");
  document.getElementById("detailSave").onclick=()=>toggleList(item.id);
  updateDetailSave();
