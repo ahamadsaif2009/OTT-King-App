@@ -449,6 +449,7 @@ function goSearch(button){
  showPage("searchPage",button||document.querySelectorAll(".nav")[1]);
  document.getElementById("searchInput").focus();
 }
+
 async function searchItems(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
  const searchResults=document.getElementById("searchResults");
@@ -467,51 +468,92 @@ async function searchItems(){
 
  searchResults.innerHTML='<div class="empty">Searching...</div>';
 
+ let movieResults=[];
+ let tvResults=[];
+
+ // MOVIE SEARCH - STREAMX
+ try{
+  const movieResponse=await fetch(
+   `https://api.streamx.qzz.io/search?q=${encodeURIComponent(q)}&type=movie`
+  );
+
+  if(movieResponse.ok){
+   const movieData=await movieResponse.json();
+
+   movieResults=(movieData.metas||[]).map(meta=>{
+    const imdbId=meta.imdb_id||meta.id;
+    const numericId=Number(String(imdbId).replace(/\D/g,""));
+
+    if(!numericId)return null;
+
+    return {
+     id:200000000+numericId,
+     imdbId:imdbId,
+     title:meta.name,
+     category:"movie",
+     type:"Movie",
+     year:meta.releaseInfo||"—",
+     rating:"—",
+     description:"Movie details are not available yet.",
+     image:meta.poster||meta.background||"",
+     seasons:0
+    };
+   }).filter(Boolean);
+  }
+ }catch(error){
+  console.log("Movie search unavailable:",error);
+ }
+
+ // WEB SERIES SEARCH - TVMAZE
  try{
   const response=await fetch(
    `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`
   );
 
-  if(!response.ok)throw new Error("Search unavailable");
+  if(response.ok){
+   const data=await response.json();
 
-  const data=await response.json();
+   tvResults=data.map(result=>{
+    const show=result.show;
 
-  const tvResults=data.map(result=>{
-   const show=result.show;
-
-   return {
-    id:1000000+show.id,
-    tvmazeId:show.id,
-    title:show.name,
-    category:"series",
-    type:"Series",
-    year:show.premiered?show.premiered.slice(0,4):"—",
-    rating:show.rating?.average||"—",
-    description:(show.summary||"Description not available.").replace(/<[^>]*>/g,""),
-    image:show.image?.original||show.image?.medium||"",
-    seasons:0
-   };
-  });
-
-  tvResults.forEach(item=>{
-   if(!catalogue.some(x=>x.id===item.id)){
-    catalogue.push(item);
-   }
-  });
-
-  const combined=[
-   ...localResults,
-   ...tvResults.filter(x=>!localResults.some(y=>y.id===x.id))
-  ];
-
-  searchResults.innerHTML=combined.map(makeCard).join("");
-  searchEmpty.style.display=combined.length?"none":"block";
-
+    return {
+     id:1000000+show.id,
+     tvmazeId:show.id,
+     title:show.name,
+     category:"series",
+     type:"Series",
+     year:show.premiered?show.premiered.slice(0,4):"—",
+     rating:show.rating?.average||"—",
+     description:(show.summary||"Description not available.").replace(/<[^>]*>/g,""),
+     image:show.image?.original||show.image?.medium||"",
+     seasons:0
+    };
+   });
+  }
  }catch(error){
-  searchResults.innerHTML=localResults.map(makeCard).join("");
-  searchEmpty.style.display=localResults.length?"none":"block";
+  console.log("Series search unavailable:",error);
  }
+
+ // SAVE RESULTS IN CATALOGUE
+ [...movieResults,...tvResults].forEach(item=>{
+  const existing=catalogue.find(x=>x.id===item.id);
+
+  if(!existing){
+   catalogue.push(item);
+  }
+ });
+
+ // COMBINE ALL RESULTS
+ const combined=[
+  ...localResults,
+  ...movieResults.filter(x=>!localResults.some(y=>y.id===x.id)),
+  ...tvResults.filter(x=>!localResults.some(y=>y.id===x.id))
+ ];
+
+ searchResults.innerHTML=combined.map(makeCard).join("");
+ searchEmpty.style.display=combined.length?"none":"block";
 }
+ 
 function toggleList(id){
  const item=catalogue.find(x=>x.id===id);if(!item)return;
  savedList=savedList.includes(item.title)?savedList.filter(x=>x!==item.title):[...savedList,item.title];
