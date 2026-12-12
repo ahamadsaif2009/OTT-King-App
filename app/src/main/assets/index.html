@@ -715,6 +715,7 @@ function renderHistory(){
  box.innerHTML=history.map(item=>`<div class="card" onclick="resumeVideo('${esc(item.title).replace(/'/g,"\\'")}')"><div class="poster"><span>▶ ${esc(item.title)}</span></div><p>${esc(item.title)}</p><div class="progress"><i style="width:${item.duration?Math.min(100,item.time/item.duration*100):0}%"></i></div></div>`).join("");
 }
 function playVideo(title,url,startAt=0){
+ if(!url)url="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
  currentTitle=title;currentUrl=url;resumeAt=startAt;
  document.getElementById("playerTitle").textContent=title;
  document.getElementById("player").classList.add("show");
@@ -731,7 +732,7 @@ function playVideo(title,url,startAt=0){
  }else{
   document.getElementById("qualityNote").textContent="Video source not added yet. Playback will work after an authorised video source is connected.";
  }
-}
+}g
 function retryVideo(){document.getElementById("videoError").style.display="none";playVideo(currentTitle,currentUrl,resumeAt);}
 function seekVideo(seconds){const v=document.getElementById("video");if(!v||!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+seconds));}
 function resumeVideo(title){const item=history.find(x=>x.title===title);if(item)playVideo(item.title,item.url,item.time);}
