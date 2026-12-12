@@ -732,7 +732,7 @@ function playVideo(title,url,startAt=0){
  }else{
   document.getElementById("qualityNote").textContent="Video source not added yet. Playback will work after an authorised video source is connected.";
  }
-}g
+}
 function retryVideo(){document.getElementById("videoError").style.display="none";playVideo(currentTitle,currentUrl,resumeAt);}
 function seekVideo(seconds){const v=document.getElementById("video");if(!v||!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+seconds));}
 function resumeVideo(title){const item=history.find(x=>x.title===title);if(item)playVideo(item.title,item.url,item.time);}
